@@ -28,6 +28,15 @@
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 1rem;
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-calm-light);
+    color: var(--color-night);
+  }
+  a, button, summary, label {
+    touch-action: manipulation;
   }
   body {
     @apply bg-paper text-ink antialiased;
@@ -113,7 +122,7 @@
   inset: 0;
   border-radius: 9999px;
   background: inherit;
-  animation: live-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  animation: live-ping 2.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 /* Language toggle: first-visit nudge towards English */
@@ -123,7 +132,7 @@
   100% { box-shadow: 0 0 0 0 rgba(142, 224, 210, 0); }
 }
 .lang-attn {
-  animation: lang-ring 1.25s ease-out 4;
+  animation: lang-ring 1.4s var(--ease-std) 4;
   border-color: rgba(142, 224, 210, 0.9);
 }
 @keyframes thumb-peek {
@@ -152,106 +161,269 @@ html:lang(hi) .h1-display {
   letter-spacing: 0;
 }
 
-/* ---------- Motion system (all disabled by the reduced-motion rule in base) ---------- */
+/* ==========================================================================
+   Motion system. One timing scale, three curves, used everywhere.
+   - Feedback to a touch: 90–140ms (feels instant; under the ~100ms perception limit).
+   - Small UI changes: 220ms. Things entering: 420–700ms on a decelerating curve
+     (arrives fast, settles gently). Things leaving: ~200ms on an accelerating curve.
+   - Ambient loops run at ~5.5s, close to a slow calm breath (about 6 per minute),
+     never faster: quick blinking reads as alarm to someone already anxious.
+   - Only transform and opacity are animated, so phones stay at 60fps.
+   All of it is switched off by the reduced-motion rule in base.
+   ========================================================================== */
 :root {
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ease-std: cubic-bezier(0.2, 0, 0, 1);
+  --t-tap: 110ms;
+  --t-ui: 220ms;
+  --t-enter: 640ms;
+  --breath: 5.5s;
+  interpolate-size: allow-keywords;
 }
 
-/* Page ease-in on every navigation */
+/* Page arrives on every navigation */
 @keyframes page-in {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
 }
 .page-in {
-  animation: page-in 0.55s var(--ease-out) both;
+  animation: page-in 420ms var(--ease-enter) backwards;
+}
+/* Language switch: the page softly dims before the other language loads */
+html.is-leaving body {
+  opacity: 0.35;
+  transition: opacity 200ms var(--ease-exit);
 }
 
-/* Banner content rises in, one piece after another */
+/* Banner pieces arrive in reading order, 70ms apart, all settled within ~1s */
 @keyframes rise {
-  from { opacity: 0; transform: translateY(18px); filter: blur(4px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
 }
 .rise {
-  animation: rise 0.9s var(--ease-out) both;
-  animation-delay: calc(var(--d, 0) * 90ms + 80ms);
+  animation: rise var(--t-enter) var(--ease-enter) both;
+  animation-delay: calc(var(--d, 0) * 70ms + 60ms);
 }
 
-/* Slow drifting light inside the banner */
+/* Headline lines slide up from behind a mask (padding keeps Devanagari matras unclipped) */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+}
+.line-mask > span {
+  display: block;
+  animation: line-up 820ms var(--ease-enter) both;
+  animation-delay: calc(var(--d, 0) * 70ms + 60ms);
+}
+@keyframes line-up {
+  from { transform: translateY(108%); }
+  to { transform: none; }
+}
+
+/* Rotating headline word: the old word lifts away, the next rises into the same line */
+@keyframes word-in {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes word-out {
+  from { transform: none; opacity: 1; }
+  to { transform: translateY(-75%); opacity: 0; }
+}
+.rotator-in {
+  animation: word-in 620ms var(--ease-enter) both;
+}
+.rotator-out {
+  animation: word-out 320ms var(--ease-exit) both;
+}
+
+/* Banner atmosphere: slow drifting light, faint film grain, very slow watermark drift */
 @keyframes glow-drift {
-  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
-  50% { transform: translate3d(-6%, 5%, 0) scale(1.08); opacity: 1; }
-  100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.8; }
+  50% { transform: translate3d(-5%, 4%, 0) scale(1.06); opacity: 1; }
 }
 .banner-glow {
   position: absolute;
   inset: -20% -20% auto auto;
   width: 70rem;
   height: 44rem;
-  background: radial-gradient(closest-side, rgba(142, 224, 210, 0.16), transparent 70%);
-  animation: glow-drift 14s ease-in-out infinite;
+  background: radial-gradient(closest-side, rgba(142, 224, 210, 0.15), transparent 70%);
+  animation: glow-drift 22s ease-in-out infinite;
   pointer-events: none;
 }
-@keyframes emblem-turn {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-.emblem-slow {
-  animation: emblem-turn 160s linear infinite;
-}
-
-/* Light sweep across the main call button */
-.sheen {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-.sheen::after {
+.grain::after {
   content: '';
   position: absolute;
   inset: 0;
-  transform: translateX(-120%) skewX(-18deg);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-  animation: sheen 4.2s var(--ease-out) 1.6s infinite;
   z-index: -1;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-@keyframes sheen {
-  0% { transform: translateX(-120%) skewX(-18deg); }
-  35%, 100% { transform: translateX(220%) skewX(-18deg); }
+@keyframes watermark-in {
+  from { opacity: 0; transform: translate3d(24px, 0, 0) scale(0.97); }
+  to { opacity: 1; transform: none; }
 }
-
-/* Rotating headline word */
-@keyframes word-in {
-  0% { opacity: 0; transform: translateY(55%); filter: blur(6px); }
-  100% { opacity: 1; transform: none; filter: blur(0); }
-}
-.rotator-word {
-  animation: word-in 0.6s var(--ease-out) both;
+.watermark {
+  animation: watermark-in 1.6s var(--ease-out) 0.2s both;
 }
 
-/* Reveal on scroll (only when JS is running, so content never stays hidden) */
+/* Logo: the two bands drop into place once, the first time the page loads */
+@keyframes band-drop {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes collar-in {
+  from { opacity: 0; transform: translateY(-2px); }
+  to { opacity: 1; transform: none; }
+}
+.emblem-anim .emb-band {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: band-drop 700ms var(--ease-enter) 260ms both;
+}
+.emblem-anim .emb-band-2 {
+  animation-delay: 340ms;
+}
+.emblem-anim .emb-collar {
+  transform-box: fill-box;
+  animation: collar-in 400ms var(--ease-out) 120ms both;
+}
+
+/* The main Call button breathes: one soft ring every 5.5s, starting once the banner has settled.
+   A single calm focal point, not a flashing sales effect. */
+.breathe {
+  position: relative;
+  isolation: isolate;
+}
+.breathe::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(214, 178, 106, 0.55);
+  animation: breathe var(--breath) var(--ease-std) 1.8s infinite;
+}
+@keyframes breathe {
+  0% { box-shadow: 0 0 0 0 rgba(214, 178, 106, 0.5); }
+  45%, 100% { box-shadow: 0 0 0 14px rgba(214, 178, 106, 0); }
+}
+
+/* Reveal on scroll (only when JS runs, so content can never stay hidden) */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
-  transition-delay: calc(var(--d, 0) * 80ms);
+  transform: translateY(16px);
+  transition: opacity 560ms var(--ease-out), transform 700ms var(--ease-enter);
+  transition-delay: calc(var(--d, 0) * 60ms);
 }
 .js [data-reveal].is-in {
   opacity: 1;
   transform: none;
 }
 
-/* Tactile press on cards and buttons */
+/* Touch feedback: presses in within 110ms, springs back slower */
 .press {
-  transition: transform 0.2s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.2s;
+  transition:
+    transform 260ms var(--ease-out),
+    box-shadow 320ms var(--ease-out),
+    border-color var(--t-ui) var(--ease-std),
+    background-color var(--t-ui) var(--ease-std);
 }
 .press:active {
-  transform: scale(0.975);
+  transform: scale(0.97);
+  transition-duration: var(--t-tap);
+}
+.card-chev {
+  transition: transform 320ms var(--ease-out), color var(--t-ui);
 }
 @media (hover: hover) {
   .lift:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 14px 30px -14px rgba(7, 20, 43, 0.35);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px -18px rgba(7, 20, 43, 0.35);
   }
+  .lift:hover .card-chev {
+    transform: translateX(3px);
+    color: var(--color-calm);
+  }
+}
+.lift:active .card-chev {
+  transform: translateX(3px);
+  color: var(--color-calm);
+}
+
+/* Mobile action bar: glides up on a decelerating curve, tucks away faster */
+.action-bar {
+  transform: translateY(110%);
+  transition: transform 240ms var(--ease-exit);
+}
+.action-bar.is-shown {
+  transform: none;
+  transition: transform 460ms var(--ease-enter);
+}
+
+/* Disclaimer sheet */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sheet-up {
+  from { opacity: 0; transform: translateY(28px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.sheet-backdrop {
+  animation: fade-in 280ms var(--ease-std) both;
+}
+.sheet {
+  animation: sheet-up 480ms var(--ease-enter) 40ms both;
+}
+.sheet :focus-visible {
+  outline-width: 2px;
+  outline-offset: 3px;
+}
+.sheet-backdrop.is-closing {
+  opacity: 0;
+  transition: opacity 220ms var(--ease-exit);
+}
+.sheet-backdrop.is-closing .sheet {
+  transform: translateY(20px);
+  transition: transform 220ms var(--ease-exit);
+}
+
+/* Reading progress on guide pages: a 3px teal line that fills as you read (CSS only) */
+.read-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 45;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-calm-rule), var(--color-calm-light));
+    transform-origin: 0 50%;
+    animation: read-grow linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes read-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+/* FAQ answers open smoothly where the browser supports animating to auto height */
+.faq details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size 360ms var(--ease-std), content-visibility 360ms allow-discrete;
+}
+.faq details[open]::details-content {
+  block-size: auto;
 }
 
 /* FAQ accordion — native <details>, zero JS */
@@ -264,7 +436,7 @@ html:lang(hi) .h1-display {
     display: none;
   }
   .faq summary .chev {
-    transition: transform 0.18s ease;
+    transition: transform 260ms var(--ease-out);
   }
   .faq details[open] summary .chev {
     transform: rotate(45deg);

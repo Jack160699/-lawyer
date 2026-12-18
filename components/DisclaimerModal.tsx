@@ -12,6 +12,7 @@ const KEY = 'bci-disclaimer-ack-v1'
  */
 export function DisclaimerModal({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false)
+  const [closing, setClosing] = useState(false)
   const btn = useRef<HTMLButtonElement>(null)
   const t = ui[lang].disclaimer
 
@@ -30,8 +31,10 @@ export function DisclaimerModal({ lang }: { lang: Lang }) {
     btn.current?.focus()
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    window.__lenis?.stop()
     return () => {
       document.body.style.overflow = prev
+      window.__lenis?.start()
     }
   }, [open])
 
@@ -41,19 +44,28 @@ export function DisclaimerModal({ lang }: { lang: Lang }) {
     } catch {
       /* private mode: just close */
     }
-    setOpen(false)
-    window.dispatchEvent(new Event('bci-accepted'))
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    setClosing(true)
+    window.setTimeout(() => {
+      setOpen(false)
+      setClosing(false)
+      window.dispatchEvent(new Event('bci-accepted'))
+    }, reduce ? 0 : 230)
   }
 
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/35 p-3 sm:items-center" role="presentation">
+    <div
+      className={`sheet-backdrop fixed inset-0 z-50 flex items-end justify-center bg-ink/40 p-3 backdrop-blur-[3px] sm:items-center ${closing ? 'is-closing' : ''}`}
+      role="presentation"
+      data-lenis-prevent
+    >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="bci-title"
-        className="max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-lg border-t-4 border-calm-rule bg-white p-4 shadow-xl sm:p-6"
+        className="sheet max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-2xl border-t-4 border-calm-rule bg-white p-5 shadow-[0_24px_60px_-20px_rgba(7,20,43,0.55)] sm:p-6"
       >
         <h2 id="bci-title" className="text-lg font-semibold">{t.title}</h2>
         <p className="mt-2 text-[0.95rem] text-slate">{t.short}</p>
@@ -65,7 +77,7 @@ export function DisclaimerModal({ lang }: { lang: Lang }) {
             ))}
           </div>
         </details>
-        <button ref={btn} type="button" onClick={accept} className="btn-navy mt-4 w-full">
+        <button ref={btn} type="button" onClick={accept} className="btn-navy press mt-4 w-full">
           {t.agree}
         </button>
       </div>

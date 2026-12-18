@@ -44,6 +44,7 @@ export function SituationPage({ s, lang }: { s: Situation; lang: Lang }) {
           faqSchema(c.faqs, lang),
         )}
       />
+      <div aria-hidden="true" className="read-progress" />
       <Breadcrumbs items={crumbs} />
 
       <div className="mt-5 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
@@ -62,7 +63,7 @@ export function SituationPage({ s, lang }: { s: Situation; lang: Lang }) {
           </section>
 
           <div className="mt-5 hidden flex-wrap gap-3 md:flex">
-            <a href={telHref} className="btn sheen press bg-brass font-bold text-night hover:bg-brass-light" data-cta="call-answer"><PhoneIcon />{t.callNow}</a>
+            <a href={telHref} className="btn breathe press bg-brass font-bold text-night hover:bg-brass-light" data-cta="call-answer"><PhoneIcon />{t.callNow}</a>
             <a href={waHref(s.waTopic)} target="_blank" rel="noopener" className="btn-wa" data-cta="wa-answer"><WhatsAppIcon />{t.whatsappConsult}</a>
           </div>
 
@@ -166,7 +167,7 @@ export function SituationPage({ s, lang }: { s: Situation; lang: Lang }) {
             <p className="text-lg font-semibold text-white">{site.name[lang]}</p>
             <p className="mt-1 text-white/80">{site.chamber.line1[lang]}, {site.chamber.landmark[lang]}</p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <a href={telHref} className="btn sheen press bg-brass font-bold text-night hover:bg-brass-light" data-cta="call-end"><PhoneIcon />{site.phoneDisplay}</a>
+              <a href={telHref} className="btn press bg-brass font-bold text-night hover:bg-brass-light" data-cta="call-end"><PhoneIcon />{site.phoneDisplay}</a>
               <a href={waHref(s.waTopic)} target="_blank" rel="noopener" className="btn-wa" data-cta="wa-end"><WhatsAppIcon />{t.whatsappConsult}</a>
             </div>
           </section>

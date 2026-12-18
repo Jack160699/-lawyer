@@ -109,10 +109,10 @@ export function HomePage({ lang }: { lang: Lang }) {
   return (
     <>
       {/* First screen: a full-bleed banner. One promise, two actions, three trust facts. */}
-      <section className="banner-bg relative isolate overflow-hidden text-white">
+      <section className="banner-bg grain relative isolate overflow-hidden text-white">
         <div aria-hidden="true" className="banner-glow -z-10" />
-        <Emblem className="pointer-events-none absolute -right-[38%] top-[6%] -z-10 h-[34rem] w-[34rem] opacity-[0.07] sm:-right-24 sm:top-[-10%] sm:h-[44rem] sm:w-[44rem]" />
-        <div className="wrap flex min-h-[calc(100svh-4rem)] flex-col justify-between pb-6 pt-7 md:min-h-[calc(100svh-4rem)] md:pb-10 md:pt-16">
+        <Emblem variant="line" className="watermark pointer-events-none absolute -right-[48%] top-[2%] -z-10 h-[34rem] w-[34rem] text-white/[0.065] sm:-right-24 sm:top-[-10%] sm:h-[44rem] sm:w-[44rem]" />
+        <div className="wrap flex min-h-[calc(92svh-4rem)] flex-col justify-between pb-6 pt-8 md:min-h-[calc(100svh-4rem)] md:pb-10 md:pt-16">
           <div className="my-auto grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_23rem]">
             <div className="max-w-2xl">
               <p style={{ ['--d' as string]: 0 }} className="rise inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pl-3 pr-3.5 text-[0.85rem] text-white/85">
@@ -126,20 +126,23 @@ export function HomePage({ lang }: { lang: Lang }) {
                 <span className="font-normal text-white/70">{c.courtLine}</span>
               </p>
 
-              <h1
-                style={{ ['--d' as string]: 2 }}
-                className="rise h1-display mt-3 font-display text-[clamp(2.05rem,9vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.02em] text-white"
-              >
+              <h1 className="h1-display mt-3 font-display text-[clamp(2.05rem,9vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.02em] text-white">
                 <span className="sr-only">{c.h1Full}</span>
-                <span aria-hidden="true" className="block">{c.h1Lead}</span>
-                <HeadlineRotator words={c.h1Words} />
+                <span aria-hidden="true" className="line-mask">
+                  <span style={{ ['--d' as string]: 2 }}>{c.h1Lead}</span>
+                </span>
+                <span aria-hidden="true" className="line-mask">
+                  <span style={{ ['--d' as string]: 3 }}>
+                    <HeadlineRotator words={c.h1Words} />
+                  </span>
+                </span>
               </h1>
-              <p style={{ ['--d' as string]: 3 }} className="rise mt-5 max-w-xl text-[1.08rem] leading-relaxed text-white/75 sm:text-xl">{c.sub}</p>
+              <p style={{ ['--d' as string]: 4 }} className="rise mt-5 max-w-xl text-[1.08rem] leading-relaxed text-white/75 sm:text-xl">{c.sub}</p>
 
-              <div style={{ ['--d' as string]: 4 }} className="rise mt-8 grid gap-3 sm:flex sm:flex-wrap">
+              <div style={{ ['--d' as string]: 5 }} data-hero-cta className="rise mt-8 grid gap-3 sm:flex sm:flex-wrap">
                 <a
                   href={telHref}
-                  className="btn sheen press min-h-14 bg-brass px-7 text-[1.08rem] font-bold text-night shadow-[0_10px_30px_-10px_rgba(214,178,106,0.7)] hover:bg-brass-light"
+                  className="btn breathe press min-h-14 bg-brass px-7 text-[1.08rem] font-bold text-night shadow-[0_10px_30px_-10px_rgba(214,178,106,0.7)] hover:bg-brass-light"
                   data-cta="call-hero"
                 >
                   <PhoneIcon />
@@ -159,12 +162,12 @@ export function HomePage({ lang }: { lang: Lang }) {
             </div>
 
             {/* Desktop: contact panel fills the right side of the banner */}
-            <aside style={{ ['--d' as string]: 3 }} className="rise glass hidden rounded-2xl p-7 lg:block">
+            <aside style={{ ['--d' as string]: 4 }} className="rise glass hidden rounded-2xl p-7 lg:block">
               {photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={photo} alt={site.name[lang]} width={96} height={96} className="h-24 w-24 rounded-full border-2 border-white/50 object-cover" />
               ) : (
-                <Emblem className="h-20 w-20" />
+                <Emblem className="h-20 w-20" animate />
               )}
               <p className="mt-5 font-display text-2xl font-bold text-white">{site.name[lang]}</p>
               <p className="mt-1 text-white/70">{site.chamber.line1[lang]}</p>
@@ -175,7 +178,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             </aside>
           </div>
 
-          <ul style={{ ['--d' as string]: 6 }} className="rise mt-8 grid grid-cols-3 border-t border-white/12 pt-5 text-[0.8rem] leading-snug text-white/70 sm:text-[0.95rem]">
+          <ul style={{ ['--d' as string]: 7 }} className="rise mt-8 grid grid-cols-3 border-t border-white/12 pt-5 text-[0.8rem] leading-snug text-white/70 sm:text-[0.95rem]">
             {c.facts.map((f, i) => (
               <li key={f} className={`pr-3 ${i > 0 ? 'border-l border-white/12 pl-3' : ''}`}>
                 {f}
@@ -197,8 +200,11 @@ export function HomePage({ lang }: { lang: Lang }) {
                   className="press lift group flex h-full flex-col rounded-2xl border border-line bg-white p-4 no-underline shadow-[0_1px_2px_rgba(7,20,43,0.04)] hover:border-calm-rule/70 sm:p-5"
                   data-cta="hero-situation"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-calm-wash text-calm">
-                    <SituationIcon slug={q.slug} className="h-5 w-5" />
+                  <span className="flex items-start justify-between">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-calm-wash text-calm">
+                      <SituationIcon slug={q.slug} className="h-5 w-5" />
+                    </span>
+                    <svg aria-hidden="true" viewBox="0 0 20 20" className="card-chev mt-1 h-4 w-4 text-slate/60" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7.5 4.5L13 10l-5.5 5.5" /></svg>
                   </span>
                   <span className="mt-4 font-display text-[1.08rem] font-semibold leading-snug text-navy">{q.t}</span>
                   <span className="mt-1 text-[0.85rem] text-slate">{q.s}</span>

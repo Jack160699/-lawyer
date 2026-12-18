@@ -60,7 +60,8 @@ function LangToggle({ lang, base }: { lang: Lang; base: string }) {
     safeSet(NUDGE_KEY, '1', 'session')
     const href = localePath(next, base)
     // Let the thumb finish sliding, then switch (each language has its own root layout)
-    window.setTimeout(() => window.location.assign(href), 220)
+    document.documentElement.classList.add('is-leaving')
+    window.setTimeout(() => window.location.assign(href), 240)
   }
 
   return (
@@ -144,7 +145,7 @@ export function Header({ lang }: { lang: Lang }) {
       </a>
       <div className="wrap flex h-16 items-center justify-between gap-3">
         <Link href={localePath(lang, '/')} className="group flex min-w-0 items-center gap-2.5 no-underline">
-          <Emblem className="h-10 w-10 shrink-0" />
+          <Emblem className="h-10 w-10 shrink-0 drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]" animate />
           <span className="flex min-w-0 flex-col">
             <span className="truncate py-[2px] font-display text-[1.02rem] font-semibold leading-[1.45] text-white">
               <span className="sm:hidden">{site.shortName[lang]}</span>

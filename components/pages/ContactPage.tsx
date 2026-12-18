@@ -74,7 +74,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
       </header>
 
       <div className="mt-6 grid gap-3 sm:max-w-xl sm:grid-cols-2">
-        <a href={telHref} className="btn sheen press bg-brass font-bold text-night hover:bg-brass-light" data-cta="call-contact"><PhoneIcon />{site.phoneDisplay}</a>
+        <a href={telHref} className="btn breathe press bg-brass font-bold text-night hover:bg-brass-light" data-cta="call-contact"><PhoneIcon />{site.phoneDisplay}</a>
         <a href={waHref()} target="_blank" rel="noopener" className="btn-wa" data-cta="wa-contact"><WhatsAppIcon />{t.whatsappConsult}</a>
       </div>
 
