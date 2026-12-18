@@ -6,13 +6,16 @@ import { CallbackForm } from '../CallbackForm'
 import { PhoneIcon, WhatsAppIcon } from '../Icons'
 import { Emblem } from '../Emblem'
 import { SituationIcon } from '../SituationIcon'
+import { HeadlineRotator } from '../HeadlineRotator'
 
 const copy = {
   en: {
     status: 'Arrest? Call any time',
     nameLine: 'Adv. Vinod Nirmal',
     courtLine: 'District Court Durg',
-    h1: 'Urgent legal help in Durg & Bhilai.',
+    h1Lead: 'Urgent help in Durg & Bhilai for',
+    h1Words: ['bail', 'anticipatory bail', 'bank unfreeze', 'police notices', 'legal help'],
+    h1Full: 'Urgent help in Durg & Bhilai for bail, anticipatory bail, frozen bank accounts, police notices and legal help',
     sub: 'Bail, police notice, frozen bank account. Talk to an advocate today.',
     callCta: 'Call',
     waCta: 'WhatsApp',
@@ -55,7 +58,9 @@ const copy = {
     status: 'गिरफ्तारी? किसी भी समय कॉल करें',
     nameLine: 'अधि. विनोद निर्मल',
     courtLine: 'जिला न्यायालय दुर्ग',
-    h1: 'दुर्ग-भिलाई में तुरंत कानूनी मदद।',
+    h1Lead: 'दुर्ग-भिलाई में तुरंत',
+    h1Words: ['जमानत', 'अग्रिम जमानत', 'अकाउंट अनफ्रीज', 'नोटिस का जवाब', 'कानूनी मदद'],
+    h1Full: 'दुर्ग-भिलाई में तुरंत जमानत, अग्रिम जमानत, बैंक अकाउंट अनफ्रीज, नोटिस का जवाब और कानूनी मदद',
     sub: 'जमानत, पुलिस नोटिस, फ्रीज बैंक अकाउंट। आज ही अधिवक्ता से बात करें।',
     callCta: 'कॉल',
     waCta: 'WhatsApp',
@@ -105,30 +110,36 @@ export function HomePage({ lang }: { lang: Lang }) {
     <>
       {/* First screen: a full-bleed banner. One promise, two actions, three trust facts. */}
       <section className="banner-bg relative isolate overflow-hidden text-white">
-        <Emblem className="pointer-events-none absolute -right-[38%] top-[6%] -z-10 h-[34rem] w-[34rem] opacity-[0.07] sm:-right-24 sm:top-[-10%] sm:h-[44rem] sm:w-[44rem]" />
+        <div aria-hidden="true" className="banner-glow -z-10" />
+        <Emblem className="emblem-slow pointer-events-none absolute -right-[38%] top-[6%] -z-10 h-[34rem] w-[34rem] opacity-[0.07] sm:-right-24 sm:top-[-10%] sm:h-[44rem] sm:w-[44rem]" />
         <div className="wrap flex min-h-[calc(100svh-4rem)] flex-col justify-between pb-6 pt-7 md:min-h-[calc(100svh-4rem)] md:pb-10 md:pt-16">
           <div className="my-auto grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_23rem]">
             <div className="max-w-2xl">
-              <p className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pl-3 pr-3.5 text-[0.85rem] text-white/85">
+              <p style={{ ['--d' as string]: 0 }} className="rise inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pl-3 pr-3.5 text-[0.85rem] text-white/85">
                 <span className="live-dot relative h-2 w-2 rounded-full bg-[#3ddc84]" aria-hidden="true" />
                 {c.status}
               </p>
 
-              <p className="mt-7 flex items-center gap-3 font-display text-[1.02rem] font-semibold text-brass">
+              <p style={{ ['--d' as string]: 1 }} className="rise mt-7 flex items-center gap-3 font-display text-[1.02rem] font-semibold text-brass">
                 <span>{c.nameLine}</span>
                 <span aria-hidden="true" className="h-4 w-px bg-brass/50" />
                 <span className="font-normal text-white/70">{c.courtLine}</span>
               </p>
 
-              <h1 className="h1-display mt-3 font-display text-[2.7rem] font-bold leading-[1.02] tracking-[-0.02em] text-white sm:text-6xl lg:text-[4.6rem]">
-                {c.h1}
+              <h1
+                style={{ ['--d' as string]: 2 }}
+                className="rise h1-display mt-3 font-display text-[clamp(2.05rem,9vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.02em] text-white"
+              >
+                <span className="sr-only">{c.h1Full}</span>
+                <span aria-hidden="true" className="block">{c.h1Lead}</span>
+                <HeadlineRotator words={c.h1Words} />
               </h1>
-              <p className="mt-5 max-w-xl text-[1.08rem] leading-relaxed text-white/75 sm:text-xl">{c.sub}</p>
+              <p style={{ ['--d' as string]: 3 }} className="rise mt-5 max-w-xl text-[1.08rem] leading-relaxed text-white/75 sm:text-xl">{c.sub}</p>
 
-              <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
+              <div style={{ ['--d' as string]: 4 }} className="rise mt-8 grid gap-3 sm:flex sm:flex-wrap">
                 <a
                   href={telHref}
-                  className="btn min-h-14 bg-brass px-7 text-[1.08rem] font-bold text-night shadow-[0_10px_30px_-10px_rgba(214,178,106,0.7)] hover:bg-brass-light"
+                  className="btn sheen press min-h-14 bg-brass px-7 text-[1.08rem] font-bold text-night shadow-[0_10px_30px_-10px_rgba(214,178,106,0.7)] hover:bg-brass-light"
                   data-cta="call-hero"
                 >
                   <PhoneIcon />
@@ -138,7 +149,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                   href={waHref()}
                   target="_blank"
                   rel="noopener"
-                  className="btn glass min-h-14 px-7 text-[1.05rem] text-white hover:bg-white/15"
+                  className="btn glass press min-h-14 px-7 text-[1.05rem] text-white hover:bg-white/15"
                   data-cta="wa-hero"
                 >
                   <WhatsAppIcon className="h-5 w-5 text-[#3ddc84]" />
@@ -148,7 +159,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             </div>
 
             {/* Desktop: contact panel fills the right side of the banner */}
-            <aside className="glass hidden rounded-2xl p-7 lg:block">
+            <aside style={{ ['--d' as string]: 3 }} className="rise glass hidden rounded-2xl p-7 lg:block">
               {photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={photo} alt={site.name[lang]} width={96} height={96} className="h-24 w-24 rounded-full border-2 border-brass object-cover" />
@@ -166,7 +177,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             </aside>
           </div>
 
-          <ul className="mt-8 grid grid-cols-3 border-t border-white/12 pt-5 text-[0.8rem] leading-snug text-white/70 sm:text-[0.95rem]">
+          <ul style={{ ['--d' as string]: 6 }} className="rise mt-8 grid grid-cols-3 border-t border-white/12 pt-5 text-[0.8rem] leading-snug text-white/70 sm:text-[0.95rem]">
             {c.facts.map((f, i) => (
               <li key={f} className={`pr-3 ${i > 0 ? 'border-l border-white/12 pl-3' : ''}`}>
                 {f}
@@ -179,13 +190,13 @@ export function HomePage({ lang }: { lang: Lang }) {
       {/* What has happened: four doors, each straight to its guide */}
       <section aria-labelledby="quick-h" className="relative bg-paper">
         <div className="wrap pb-2 pt-9 sm:pt-14">
-          <h2 id="quick-h" className="font-display text-[1.6rem] font-bold tracking-tight sm:text-3xl">{c.quickH}</h2>
+          <h2 id="quick-h" data-reveal className="font-display text-[1.6rem] font-bold tracking-tight sm:text-3xl">{c.quickH}</h2>
           <ul className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {c.quick.map((q) => (
-              <li key={q.slug}>
+            {c.quick.map((q, qi) => (
+              <li key={q.slug} data-reveal style={{ ['--d' as string]: qi }}>
                 <Link
                   href={localePath(lang, `/situations/${q.slug}`)}
-                  className="group flex h-full flex-col rounded-xl border border-line bg-white p-4 no-underline shadow-[0_1px_2px_rgba(7,20,43,0.04)] transition-colors hover:border-navy sm:p-5"
+                  className="press lift group flex h-full flex-col rounded-2xl border border-line bg-white p-4 no-underline shadow-[0_1px_2px_rgba(7,20,43,0.04)] hover:border-brass/60 sm:p-5"
                   data-cta="hero-situation"
                 >
                   <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-night text-brass">
@@ -201,7 +212,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       </section>
 
       {/* Situation selector — the core of the site */}
-      <section aria-labelledby="selector-h" className="wrap py-10 sm:py-14">
+      <section aria-labelledby="selector-h" data-reveal className="wrap py-10 sm:py-14">
         <h2 id="selector-h" className="h-section">{c.selectorH}</h2>
         <p className="prose-col mt-2 text-slate">{c.lead}</p>
         <ul className="mt-6 divide-y divide-line overflow-hidden rounded-lg border border-line bg-white">
@@ -234,7 +245,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           <h2 id="trust-h" className="h-section">{c.trustH}</h2>
           <div className="mt-6 grid gap-8 md:grid-cols-3">
             {c.trust.map((it) => (
-              <div key={it.h} className="border-t-2 border-navy pt-4">
+              <div key={it.h} data-reveal className="border-t-2 border-navy pt-4">
                 <h3 className="text-lg font-semibold">{it.h}</h3>
                 <p className="mt-2 text-[0.97rem] text-slate">{it.p}</p>
               </div>
@@ -244,7 +255,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       </section>
 
       {/* Process + checklist */}
-      <section className="wrap grid gap-12 py-10 sm:py-14 lg:grid-cols-2">
+      <section data-reveal className="wrap grid gap-12 py-10 sm:py-14 lg:grid-cols-2">
         <div aria-labelledby="how-h">
           <h2 id="how-h" className="h-section">{c.howH}</h2>
           <ol className="mt-6 space-y-6">
@@ -272,7 +283,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="wrap pb-4">
+      <section data-reveal className="wrap pb-4">
         <CallbackForm lang={lang} id="home-callback" />
         <p className="mt-4 text-sm text-slate">{t.infoOnly}</p>
       </section>

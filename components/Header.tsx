@@ -8,19 +8,19 @@ import { site, telHref, type Lang } from '@/lib/site'
 import { PhoneIcon } from './Icons'
 import { Emblem } from './Emblem'
 
-const NUDGE_KEY = 'lang-nudge-seen-v1'
+const NUDGE_KEY = 'lang-nudge-session-v2'
 const BCI_KEY = 'bci-disclaimer-ack-v1'
 
-function safeGet(k: string) {
+function safeGet(k: string, store: 'local' | 'session' = 'local') {
   try {
-    return window.localStorage.getItem(k)
+    return (store === 'local' ? window.localStorage : window.sessionStorage).getItem(k)
   } catch {
     return null
   }
 }
-function safeSet(k: string, v: string) {
+function safeSet(k: string, v: string, store: 'local' | 'session' = 'local') {
   try {
-    window.localStorage.setItem(k, v)
+    ;(store === 'local' ? window.localStorage : window.sessionStorage).setItem(k, v)
   } catch {
     /* private mode */
   }
@@ -31,18 +31,19 @@ function LangToggle({ lang, base }: { lang: Lang; base: string }) {
   const [active, setActive] = useState<Lang>(lang)
   const [nudge, setNudge] = useState(false)
 
+  // Every new visit (browser session) on a Hindi page: about 1s after load, the toggle glows, the gold
+  // thumb peeks towards EN and a bubble explains it, for ~5.5s. Waits for the first-visit disclaimer.
   useEffect(() => {
-    if (lang !== 'hi' || safeGet(NUDGE_KEY)) return
+    if (lang !== 'hi' || safeGet(NUDGE_KEY, 'session')) return
     let show: ReturnType<typeof setTimeout> | undefined
     let hide: ReturnType<typeof setTimeout> | undefined
     const start = () => {
-      show = setTimeout(() => setNudge(true), 900)
+      show = setTimeout(() => setNudge(true), 1000)
       hide = setTimeout(() => {
         setNudge(false)
-        safeSet(NUDGE_KEY, '1')
-      }, 9000)
+        safeSet(NUDGE_KEY, '1', 'session')
+      }, 6500)
     }
-    // Wait until the first-visit disclaimer is accepted, so the nudge is not hidden behind it
     if (safeGet(BCI_KEY)) start()
     else window.addEventListener('bci-accepted', start, { once: true })
     return () => {
@@ -56,7 +57,7 @@ function LangToggle({ lang, base }: { lang: Lang; base: string }) {
     if (next === lang) return
     setActive(next)
     setNudge(false)
-    safeSet(NUDGE_KEY, '1')
+    safeSet(NUDGE_KEY, '1', 'session')
     const href = localePath(next, base)
     // Let the thumb finish sliding, then switch (each language has its own root layout)
     window.setTimeout(() => window.location.assign(href), 220)
@@ -75,7 +76,7 @@ function LangToggle({ lang, base }: { lang: Lang; base: string }) {
           aria-hidden="true"
           className={`absolute bottom-[3px] left-[3px] top-[3px] w-[calc(50%-3px)] rounded-full bg-brass shadow-[0_1px_6px_rgba(214,178,106,0.4)] transition-transform duration-200 ease-out ${
             active === 'en' ? 'translate-x-full' : 'translate-x-0'
-          }`}
+          } ${nudge && active === 'hi' ? 'thumb-peek' : ''}`}
         />
         <a
           href={localePath('hi', base)}

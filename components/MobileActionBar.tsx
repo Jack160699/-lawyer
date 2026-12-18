@@ -36,11 +36,11 @@ export function MobileActionBar({ lang }: { lang: Lang }) {
       }`}
     >
       <div className="grid grid-cols-2 gap-2 p-2">
-        <a href={telHref} className="btn-navy text-[0.95rem]" data-cta="call-bar" tabIndex={show ? 0 : -1}>
+        <a href={telHref} className="btn-navy press text-[0.95rem]" data-cta="call-bar" tabIndex={show ? 0 : -1}>
           <PhoneIcon />
           {t.callNow}
         </a>
-        <a href={waHref(topic)} target="_blank" rel="noopener" className="btn-wa text-[0.95rem]" data-cta="wa-bar" tabIndex={show ? 0 : -1}>
+        <a href={waHref(topic)} target="_blank" rel="noopener" className="btn-wa press text-[0.95rem]" data-cta="wa-bar" tabIndex={show ? 0 : -1}>
           <WhatsAppIcon />
           {t.whatsapp}
         </a>

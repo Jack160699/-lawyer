@@ -69,7 +69,7 @@ export function SituationPage({ s, lang }: { s: Situation; lang: Lang }) {
           {s.draft && <p className="prose-col mt-5 rounded-md bg-mist p-3 text-sm text-slate">{t.draftNote}</p>}
 
           {/* Next 24 hours */}
-          <section id="next-24-hours" aria-labelledby="next-24-h" className="prose-col mt-10">
+          <section id="next-24-hours" data-reveal aria-labelledby="next-24-h" className="prose-col mt-10">
             <h2 id="next-24-h" className="h-section">{t.next24}</h2>
             {c.caution && <p className="mt-3 rounded-md bg-gold-wash px-4 py-3 text-[0.97rem] font-medium text-ink">{c.caution}</p>}
             <ol className="mt-5 space-y-5">
@@ -85,12 +85,12 @@ export function SituationPage({ s, lang }: { s: Situation; lang: Lang }) {
             </ol>
           </section>
 
-          <div className="prose-col mt-10">
+          <div data-reveal className="prose-col mt-10">
             <CallbackForm lang={lang} topic={s.waTopic} id="situation-callback" />
           </div>
 
           {/* Law table */}
-          <section id="law" aria-labelledby="law-h" className="mt-12">
+          <section id="law" data-reveal aria-labelledby="law-h" className="mt-12">
             <h2 id="law-h" className="h-section">{t.lawTable}</h2>
             <div className="mt-5 rounded-lg border border-line bg-white">
               <table className="law-table w-full border-collapse text-left text-[0.95rem]">
@@ -116,7 +116,7 @@ export function SituationPage({ s, lang }: { s: Situation; lang: Lang }) {
           </section>
 
           {/* Documents */}
-          <section id="documents" aria-labelledby="docs-h" className="prose-col mt-12">
+          <section id="documents" data-reveal aria-labelledby="docs-h" className="prose-col mt-12">
             <h2 id="docs-h" className="h-section">{t.documents}</h2>
             <ul className="mt-5 space-y-3">
               {c.documents.map((d) => (
@@ -129,7 +129,7 @@ export function SituationPage({ s, lang }: { s: Situation; lang: Lang }) {
           </section>
 
           {/* Process timeline */}
-          <section id="process" aria-labelledby="process-h" className="prose-col mt-12">
+          <section id="process" data-reveal aria-labelledby="process-h" className="prose-col mt-12">
             <h2 id="process-h" className="h-section">{t.process}</h2>
             <p className="mt-3 text-slate">{c.processIntro}</p>
             <ol className="mt-6 border-l-2 border-line">
@@ -146,7 +146,7 @@ export function SituationPage({ s, lang }: { s: Situation; lang: Lang }) {
           </section>
 
           {/* FAQs */}
-          <section id="faqs" aria-labelledby="faqs-h" className="faq prose-col mt-12">
+          <section id="faqs" data-reveal aria-labelledby="faqs-h" className="faq prose-col mt-12">
             <h2 id="faqs-h" className="h-section">{t.faqs}</h2>
             <div className="mt-5 divide-y divide-line rounded-lg border border-line bg-white">
               {c.faqs.map((f, i) => (
@@ -162,7 +162,7 @@ export function SituationPage({ s, lang }: { s: Situation; lang: Lang }) {
           </section>
 
           {/* Closing CTA */}
-          <section className="prose-col mt-10 rounded-lg bg-navy p-6 text-white">
+          <section data-reveal className="prose-col mt-10 rounded-2xl bg-night p-6 text-white">
             <p className="text-lg font-semibold text-white">{site.name[lang]}</p>
             <p className="mt-1 text-white/80">{site.chamber.line1[lang]}, {site.chamber.landmark[lang]}</p>
             <div className="mt-4 flex flex-wrap gap-3">

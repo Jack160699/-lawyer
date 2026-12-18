@@ -26,6 +26,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 1rem;
+    scroll-behavior: smooth;
   }
   body {
     @apply bg-paper text-ink antialiased;
@@ -68,7 +69,7 @@
   max-width: 68ch;
 }
 @utility h-section {
-  @apply text-xl font-semibold sm:text-2xl;
+  @apply font-display text-[1.6rem] font-bold tracking-tight sm:text-3xl;
 }
 @utility btn {
   @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 font-semibold no-underline transition-colors;
@@ -121,8 +122,17 @@
   100% { box-shadow: 0 0 0 0 rgba(214, 178, 106, 0); }
 }
 .lang-attn {
-  animation: lang-ring 1.6s ease-out 4;
-  border-color: rgba(214, 178, 106, 0.8);
+  animation: lang-ring 1.25s ease-out 4;
+  border-color: rgba(214, 178, 106, 0.9);
+}
+@keyframes thumb-peek {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(62%); }
+  30% { transform: translateX(48%); }
+  46% { transform: translateX(0); }
+}
+.thumb-peek {
+  animation: thumb-peek 1.6s var(--ease-out) 0.3s 3;
 }
 @keyframes bubble-in {
   0% { opacity: 0; transform: translateY(-6px) scale(0.96); }
@@ -139,6 +149,108 @@
 html:lang(hi) .h1-display {
   line-height: 1.2;
   letter-spacing: 0;
+}
+
+/* ---------- Motion system (all disabled by the reduced-motion rule in base) ---------- */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Page ease-in on every navigation */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.page-in {
+  animation: page-in 0.55s var(--ease-out) both;
+}
+
+/* Banner content rises in, one piece after another */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+.rise {
+  animation: rise 0.9s var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 90ms + 80ms);
+}
+
+/* Slow drifting light inside the banner */
+@keyframes glow-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+  50% { transform: translate3d(-6%, 5%, 0) scale(1.08); opacity: 1; }
+  100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+}
+.banner-glow {
+  position: absolute;
+  inset: -20% -20% auto auto;
+  width: 70rem;
+  height: 44rem;
+  background: radial-gradient(closest-side, rgba(214, 178, 106, 0.26), transparent 70%);
+  animation: glow-drift 14s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes emblem-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.emblem-slow {
+  animation: emblem-turn 140s linear infinite;
+}
+
+/* Light sweep across the main call button */
+.sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: sheen 4.2s var(--ease-out) 1.6s infinite;
+  z-index: -1;
+}
+@keyframes sheen {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  35%, 100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+/* Rotating headline word */
+@keyframes word-in {
+  0% { opacity: 0; transform: translateY(55%); filter: blur(6px); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+.rotator-word {
+  animation: word-in 0.6s var(--ease-out) both;
+}
+
+/* Reveal on scroll (only when JS is running, so content never stays hidden) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 80ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Tactile press on cards and buttons */
+.press {
+  transition: transform 0.2s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.2s;
+}
+.press:active {
+  transform: scale(0.975);
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -14px rgba(7, 20, 43, 0.35);
+  }
 }
 
 /* FAQ accordion — native <details>, zero JS */

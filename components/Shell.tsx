@@ -4,6 +4,7 @@ import { Footer } from './Footer'
 import { MobileActionBar } from './MobileActionBar'
 import { DisclaimerModal } from './DisclaimerModal'
 import { JsonLd } from './JsonLd'
+import { Motion } from './Motion'
 import { attorneySchema, graph, websiteSchema } from '@/lib/seo'
 
 /** Shared <body> contents for the English and Hindi root layouts. */
@@ -16,6 +17,7 @@ export function Shell({ lang, children }: { lang: Lang; children: React.ReactNod
       <Footer lang={lang} />
       <MobileActionBar lang={lang} />
       <DisclaimerModal lang={lang} />
+      <Motion />
     </body>
   )
 }
