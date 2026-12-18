@@ -1,6 +1,6 @@
-# Advocate Vinod Nirmalkar: Durg legal guidance site
+# Advocate Vinod Nirmal: Durg legal guidance site
 
-Live: https://advocatevinodnirmalkar.vercel.app (Vercel project `advocate-vinod-nirmalkar`, auto-deploys on every push to `main`).
+Live: https://advocatevinodnirmal.vercel.app (Vercel project `advocate-vinod-nirmal`, auto-deploys on every push to `main`).
 
 This is a Next.js 16 (App Router), React 19 and Tailwind CSS 4 site. All pages are pre-rendered at build time. The only server code is the callback API. Every page exists in English at `/…` and in Hindi at `/hi/…`, with matching `hreflang` tags.
 
@@ -8,12 +8,12 @@ This is a Next.js 16 (App Router), React 19 and Tailwind CSS 4 site. All pages a
 
 1. **`lib/site.ts`** holds the advocate's details:
    - `phone`, `whatsapp`, `phoneDisplay` are set to +91 88173 38008.
-   - `photo` (optional): put a square portrait in `public/` (for example `public/vinod-nirmalkar.jpg`) and set `photo: '/vinod-nirmalkar.jpg'`. It replaces the emblem on the homepage nameplate.
+   - `photo` (optional): put a square portrait in `public/` (for example `public/vinod-nirmal.jpg`) and set `photo: '/vinod-nirmal.jpg'`. It replaces the emblem on the homepage nameplate.
    - `enrolment`, `qualifications`, `email` are optional. They only appear on the site once you fill them in.
    - `chamber.line1`: the exact chamber or seat number.
    - `hours`: the real chamber timings.
 2. **`.env`** (copy `.env.example`):
-   - `NEXT_PUBLIC_SITE_URL`: the final domain (currently `https://advocatevinodnirmalkar.vercel.app`, set in Vercel). Change it when a custom domain is added. It is used for canonical tags, hreflang, the sitemap and JSON-LD.
+   - `NEXT_PUBLIC_SITE_URL`: the final domain (currently `https://advocatevinodnirmal.vercel.app`, set in Vercel). Change it when a custom domain is added. It is used for canonical tags, hreflang, the sitemap and JSON-LD.
    - Callback delivery: set `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`, or `CALLBACK_WEBHOOK_URL`, or both. If neither is set, the form sends the visitor to WhatsApp with their name and number already filled in.
 3. **Legal review.** The advocate must read every situation page before it is indexed. Pages marked `draft: true` in `data/situations/meta.ts` are already set to `noindex` and are left out of the sitemap. They still load, so you can review them in place.
 

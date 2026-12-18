@@ -4,10 +4,10 @@
  * so nothing unverified ever appears on the public site.
  */
 export const site = {
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://advocatevinodnirmalkar.vercel.app').replace(/\/$/, ''),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://advocatevinodnirmal.vercel.app').replace(/\/$/, ''),
 
-  name: { en: 'Advocate Vinod Nirmalkar', hi: 'अधिवक्ता विनोद निर्मलकर' },
-  shortName: { en: 'Adv. Vinod Nirmalkar', hi: 'अधि. विनोद निर्मलकर' },
+  name: { en: 'Advocate Vinod Nirmal', hi: 'अधिवक्ता विनोद निर्मल' },
+  shortName: { en: 'Adv. Vinod Nirmal', hi: 'अधि. विनोद निर्मल' },
 
   phone: '918817338008',
   whatsapp: '918817338008',
@@ -18,7 +18,7 @@ export const site = {
   enrolment: '', // e.g. 'CG/1234/2015' (State Bar Council of Chhattisgarh)
   qualifications: { en: '', hi: '' }, // e.g. { en: 'B.A., LL.B.', hi: 'बी.ए., एलएल.बी.' }
   email: '',
-  // Optional portrait shown on the homepage nameplate, e.g. '/vinod-nirmalkar.jpg' placed in /public (square, at least 400x400).
+  // Optional portrait shown on the homepage nameplate, e.g. '/vinod-nirmal.jpg' placed in /public (square, at least 400x400).
   photo: '',
 
   chamber: {

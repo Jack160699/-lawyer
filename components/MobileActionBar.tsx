@@ -22,7 +22,7 @@ export function MobileActionBar({ lang }: { lang: Lang }) {
       setShow(true)
       return
     }
-    const onScroll = () => setShow(window.scrollY > 560)
+    const onScroll = () => setShow(window.scrollY > window.innerHeight * 0.75)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)

@@ -5,22 +5,25 @@ import { situationsMeta } from '@/data/situations/meta'
 import { CallbackForm } from '../CallbackForm'
 import { PhoneIcon, WhatsAppIcon } from '../Icons'
 import { Emblem } from '../Emblem'
+import { SituationIcon } from '../SituationIcon'
 
 const copy = {
   en: {
-    plateTitle: 'Advocate',
-    plateName: 'Vinod Nirmalkar',
-    plateCourt: 'District & Sessions Court, Durg',
-    hook: 'Legal trouble in Durg or Bhilai? Speak to the advocate today.',
-    callCta: 'Call now',
+    status: 'Arrest? Call any time',
+    nameLine: 'Adv. Vinod Nirmal',
+    courtLine: 'District Court Durg',
+    h1: 'Urgent legal help in Durg & Bhilai.',
+    sub: 'Bail, police notice, frozen bank account. Talk to an advocate today.',
+    callCta: 'Call',
     waCta: 'WhatsApp',
-    reply: 'Hindi or English. For an arrest, call any time.',
+    facts: ['Chamber at District Court Durg', 'High Court Bilaspur matters', 'Hindi & English'],
+    cardHours: 'Mon–Sat, 10:30 AM – 5 PM at court',
     quickH: 'What has happened?',
     quick: [
-      { slug: 'bail-after-fir-durg', t: 'Someone arrested' },
-      { slug: 'anticipatory-bail-durg', t: 'Fear of arrest' },
-      { slug: 'bank-account-freeze-cyber-crime-durg', t: 'Bank account frozen' },
-      { slug: 'court-notice-summon-durg', t: 'Police / court notice' },
+      { slug: 'bail-after-fir-durg', t: 'Someone arrested', s: 'Bail after FIR' },
+      { slug: 'anticipatory-bail-durg', t: 'Fear of arrest', s: 'Anticipatory bail' },
+      { slug: 'bank-account-freeze-cyber-crime-durg', t: 'Bank account frozen', s: 'Cyber cell freeze' },
+      { slug: 'court-notice-summon-durg', t: 'Police or court notice', s: 'BNSS 35 notice, summons' },
     ],
     lead: 'Arrest, a police notice, a frozen bank account, a cheque bounce notice — start with what is happening to you. Each guide below explains, in plain words, what the law says and what to do in the next 24 hours.',
     selectorH: 'What situation are you facing right now?',
@@ -49,19 +52,21 @@ const copy = {
     ],
   },
   hi: {
-    plateTitle: 'अधिवक्ता',
-    plateName: 'विनोद निर्मलकर',
-    plateCourt: 'जिला एवं सत्र न्यायालय, दुर्ग',
-    hook: 'दुर्ग-भिलाई में कानूनी परेशानी? आज ही अधिवक्ता से बात करें।',
-    callCta: 'अभी कॉल करें',
+    status: 'गिरफ्तारी? किसी भी समय कॉल करें',
+    nameLine: 'अधि. विनोद निर्मल',
+    courtLine: 'जिला न्यायालय दुर्ग',
+    h1: 'दुर्ग-भिलाई में तुरंत कानूनी मदद।',
+    sub: 'जमानत, पुलिस नोटिस, फ्रीज बैंक अकाउंट। आज ही अधिवक्ता से बात करें।',
+    callCta: 'कॉल',
     waCta: 'WhatsApp',
-    reply: 'हिंदी या अंग्रेज़ी में। गिरफ्तारी हो तो किसी भी समय कॉल करें।',
+    facts: ['जिला न्यायालय दुर्ग में चैंबर', 'हाईकोर्ट बिलासपुर के मामले', 'हिंदी और अंग्रेज़ी'],
+    cardHours: 'सोम–शनि, सुबह 10:30 – शाम 5 बजे, कोर्ट में',
     quickH: 'क्या हुआ है?',
     quick: [
-      { slug: 'bail-after-fir-durg', t: 'किसी की गिरफ्तारी हुई' },
-      { slug: 'anticipatory-bail-durg', t: 'गिरफ्तारी का डर' },
-      { slug: 'bank-account-freeze-cyber-crime-durg', t: 'बैंक अकाउंट फ्रीज' },
-      { slug: 'court-notice-summon-durg', t: 'पुलिस / कोर्ट नोटिस' },
+      { slug: 'bail-after-fir-durg', t: 'किसी की गिरफ्तारी हुई', s: 'FIR के बाद जमानत' },
+      { slug: 'anticipatory-bail-durg', t: 'गिरफ्तारी का डर', s: 'अग्रिम जमानत' },
+      { slug: 'bank-account-freeze-cyber-crime-durg', t: 'बैंक अकाउंट फ्रीज', s: 'साइबर सेल फ्रीज' },
+      { slug: 'court-notice-summon-durg', t: 'पुलिस या कोर्ट नोटिस', s: 'BNSS 35 नोटिस, समन' },
     ],
     lead: 'गिरफ्तारी, पुलिस नोटिस, फ्रीज बैंक अकाउंट, चेक बाउंस नोटिस — जो आपके साथ हो रहा है, वहीं से शुरू करें। नीचे की हर गाइड आसान भाषा में बताती है कि कानून क्या कहता है और अगले 24 घंटे में क्या करना है।',
     selectorH: 'आप अभी किस स्थिति का सामना कर रहे हैं?',
@@ -98,82 +103,100 @@ export function HomePage({ lang }: { lang: Lang }) {
 
   return (
     <>
-      {/* First screen = the chamber nameplate as a poster, then one line and two buttons */}
-      <section className="bg-paper">
-        <div className="wrap pb-6 pt-5 sm:pb-12 sm:pt-10">
-          <div className="mx-auto max-w-lg">
-            <div className="plate-board relative rounded-[12px] p-2.5">
-              {['left-[7px] top-[7px]', 'right-[7px] top-[7px]', 'bottom-[7px] left-[7px]', 'bottom-[7px] right-[7px]'].map((pos) => (
-                <span key={pos} aria-hidden="true" className={`plate-screw absolute h-[7px] w-[7px] rounded-full ${pos}`} />
-              ))}
-              <div className="rounded-[7px] border-2 border-brass/85 p-[5px]">
-                <div className="rounded-[4px] border border-brass/45 px-5 pb-6 pt-6 text-center sm:px-8 sm:pb-8 sm:pt-8">
-                  {photo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={photo}
-                      alt={site.name[lang]}
-                      width={88}
-                      height={88}
-                      className="mx-auto h-[88px] w-[88px] rounded-full border-2 border-brass object-cover"
-                    />
-                  ) : (
-                    <Emblem className="mx-auto h-[60px] w-[60px] sm:h-[72px] sm:w-[72px]" />
-                  )}
-                  <h1 className="mt-4 text-white">
-                    <span className="block font-display text-[1.02rem] font-bold text-brass-light">{c.plateTitle}</span>
-                    <span className="mt-0.5 block font-display text-[2.05rem] font-extrabold leading-[1.15] tracking-[0.005em] text-white sm:text-[2.6rem]">
-                      {c.plateName}
-                    </span>
-                  </h1>
-                  <p className="mt-2 text-[0.95rem] text-brass-light/90">{c.plateCourt}</p>
+      {/* First screen: a full-bleed banner. One promise, two actions, three trust facts. */}
+      <section className="banner-bg relative isolate overflow-hidden text-white">
+        <Emblem className="pointer-events-none absolute -right-[38%] top-[6%] -z-10 h-[34rem] w-[34rem] opacity-[0.07] sm:-right-24 sm:top-[-10%] sm:h-[44rem] sm:w-[44rem]" />
+        <div className="wrap flex min-h-[calc(100svh-6.75rem)] flex-col justify-between pb-6 pt-7 md:min-h-[calc(100svh-4rem)] md:pb-10 md:pt-16">
+          <div className="my-auto grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_23rem]">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pl-3 pr-3.5 text-[0.85rem] text-white/85">
+                <span className="live-dot relative h-2 w-2 rounded-full bg-[#3ddc84]" aria-hidden="true" />
+                {c.status}
+              </p>
 
-                  <div aria-hidden="true" className="mx-auto mt-5 w-24 border-t border-b border-brass/70 pt-[3px]" />
+              <p className="mt-7 flex items-center gap-3 font-display text-[1.02rem] font-semibold text-brass">
+                <span>{c.nameLine}</span>
+                <span aria-hidden="true" className="h-4 w-px bg-brass/50" />
+                <span className="font-normal text-white/70">{c.courtLine}</span>
+              </p>
 
-                  <a
-                    href={telHref}
-                    className="mt-4 inline-flex items-center gap-2.5 font-display text-[1.85rem] font-extrabold lining-nums tabular-nums leading-none tracking-[0.02em] text-brass no-underline sm:text-[2.2rem]"
-                    data-cta="call-plate"
-                    aria-label={`${c.callCta} ${site.phoneDisplay}`}
-                  >
-                    <PhoneIcon className="h-6 w-6 shrink-0" />
-                    {site.phoneDisplay.replace('+91 ', '')}
-                  </a>
-                </div>
+              <h1 className="h1-display mt-3 font-display text-[2.7rem] font-bold leading-[1.02] tracking-[-0.02em] text-white sm:text-6xl lg:text-[4.6rem]">
+                {c.h1}
+              </h1>
+              <p className="mt-5 max-w-xl text-[1.08rem] leading-relaxed text-white/75 sm:text-xl">{c.sub}</p>
+
+              <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
+                <a
+                  href={telHref}
+                  className="btn min-h-14 bg-brass px-7 text-[1.08rem] font-bold text-night shadow-[0_10px_30px_-10px_rgba(214,178,106,0.7)] hover:bg-brass-light"
+                  data-cta="call-hero"
+                >
+                  <PhoneIcon />
+                  {c.callCta} {site.phoneDisplay}
+                </a>
+                <a
+                  href={waHref()}
+                  target="_blank"
+                  rel="noopener"
+                  className="btn glass min-h-14 px-7 text-[1.05rem] text-white hover:bg-white/15"
+                  data-cta="wa-hero"
+                >
+                  <WhatsAppIcon className="h-5 w-5 text-[#3ddc84]" />
+                  {c.waCta}
+                </a>
               </div>
             </div>
 
-            <p className="mt-6 text-center font-display text-[1.25rem] font-bold leading-snug text-navy sm:text-[1.45rem]">{c.hook}</p>
-
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              <a href={telHref} className="btn-navy min-h-14 text-[1.05rem] shadow-md shadow-navy/20" data-cta="call-hero">
-                <PhoneIcon />
-                {c.callCta}
+            {/* Desktop: contact panel fills the right side of the banner */}
+            <aside className="glass hidden rounded-2xl p-7 lg:block">
+              {photo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={photo} alt={site.name[lang]} width={96} height={96} className="h-24 w-24 rounded-full border-2 border-brass object-cover" />
+              ) : (
+                <span className="flex h-20 w-20 items-center justify-center rounded-full bg-night/60 ring-1 ring-brass/40">
+                  <Emblem className="h-16 w-16" />
+                </span>
+              )}
+              <p className="mt-5 font-display text-2xl font-bold text-white">{site.name[lang]}</p>
+              <p className="mt-1 text-white/70">{site.chamber.line1[lang]}</p>
+              <a href={telHref} className="mt-6 block font-display text-[2rem] font-bold tabular-nums tracking-tight text-brass no-underline">
+                {site.phoneDisplay}
               </a>
-              <a href={waHref()} target="_blank" rel="noopener" className="btn-wa min-h-14 text-[1.05rem] shadow-md shadow-wa/20" data-cta="wa-hero">
-                <WhatsAppIcon />
-                {c.waCta}
-              </a>
-            </div>
-            <p className="mt-3 text-center text-[0.88rem] text-slate">{c.reply}</p>
+              <p className="mt-1 text-sm text-white/60">{c.cardHours}</p>
+            </aside>
           </div>
 
-          <nav aria-labelledby="quick-h" className="mx-auto mt-9 max-w-lg sm:max-w-3xl">
-            <h2 id="quick-h" className="text-center font-display text-[1.15rem] font-bold">{c.quickH}</h2>
-            <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-              {c.quick.map((q) => (
-                <li key={q.slug}>
-                  <Link
-                    href={localePath(lang, `/situations/${q.slug}`)}
-                    className="flex h-full min-h-[3.75rem] items-center justify-center rounded-md border border-line bg-white px-3 py-3 text-center text-[0.97rem] font-semibold leading-snug text-navy no-underline shadow-[0_1px_0_var(--color-line)] hover:border-navy"
-                    data-cta="hero-situation"
-                  >
-                    {q.t}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <ul className="mt-8 grid grid-cols-3 border-t border-white/12 pt-5 text-[0.8rem] leading-snug text-white/70 sm:text-[0.95rem]">
+            {c.facts.map((f, i) => (
+              <li key={f} className={`pr-3 ${i > 0 ? 'border-l border-white/12 pl-3' : ''}`}>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* What has happened: four doors, each straight to its guide */}
+      <section aria-labelledby="quick-h" className="relative bg-paper">
+        <div className="wrap pb-2 pt-9 sm:pt-14">
+          <h2 id="quick-h" className="font-display text-[1.6rem] font-bold tracking-tight sm:text-3xl">{c.quickH}</h2>
+          <ul className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {c.quick.map((q) => (
+              <li key={q.slug}>
+                <Link
+                  href={localePath(lang, `/situations/${q.slug}`)}
+                  className="group flex h-full flex-col rounded-xl border border-line bg-white p-4 no-underline shadow-[0_1px_2px_rgba(7,20,43,0.04)] transition-colors hover:border-navy sm:p-5"
+                  data-cta="hero-situation"
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-night text-brass">
+                    <SituationIcon slug={q.slug} className="h-5 w-5" />
+                  </span>
+                  <span className="mt-4 font-display text-[1.08rem] font-semibold leading-snug text-navy">{q.t}</span>
+                  <span className="mt-1 text-[0.85rem] text-slate">{q.s}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

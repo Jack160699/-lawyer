@@ -7,10 +7,10 @@ import { PhoneIcon, PinIcon, WhatsAppIcon } from '../Icons'
 
 const copy = {
   en: {
-    h1: 'Advocate Vinod Nirmalkar',
+    h1: 'Advocate Vinod Nirmal',
     role: 'Advocate, practising at the District & Sessions Court, Durg, Chhattisgarh',
     intro: [
-      'Vinod Nirmalkar is an advocate practising at the District Court, Durg, and lives in the Durg-Bhilai area. Most matters handled from the chamber come from Durg, Bhilai and the surrounding blocks — people dealing with an arrest in the family, a police notice, a frozen bank account, a cheque bounce or a land record that has gone wrong.',
+      'Vinod Nirmal is an advocate practising at the District Court, Durg, and lives in the Durg-Bhilai area. Most matters handled from the chamber come from Durg, Bhilai and the surrounding blocks — people dealing with an arrest in the family, a police notice, a frozen bank account, a cheque bounce or a land record that has gone wrong.',
       'The approach is simple: explain the law in plain Hindi or English, tell you honestly what is urgent and what is not, give a realistic idea of the timeline, and explain the fees before anything is filed. No outcome is ever promised — every case depends on its facts and on the court.',
     ],
     practiceH: 'Areas of practice',
@@ -25,10 +25,10 @@ const copy = {
     map: 'Open in Google Maps',
   },
   hi: {
-    h1: 'अधिवक्ता विनोद निर्मलकर',
+    h1: 'अधिवक्ता विनोद निर्मल',
     role: 'अधिवक्ता, जिला एवं सत्र न्यायालय, दुर्ग, छत्तीसगढ़ में प्रैक्टिस',
     intro: [
-      'विनोद निर्मलकर जिला न्यायालय, दुर्ग में प्रैक्टिस करने वाले अधिवक्ता हैं और दुर्ग-भिलाई क्षेत्र में रहते हैं। चैंबर में आने वाले अधिकतर मामले दुर्ग, भिलाई और आसपास के ब्लॉकों से होते हैं — परिवार में गिरफ्तारी, पुलिस नोटिस, फ्रीज बैंक अकाउंट, चेक बाउंस या गड़बड़ हुए भू-अभिलेख से जूझ रहे लोग।',
+      'विनोद निर्मल जिला न्यायालय, दुर्ग में प्रैक्टिस करने वाले अधिवक्ता हैं और दुर्ग-भिलाई क्षेत्र में रहते हैं। चैंबर में आने वाले अधिकतर मामले दुर्ग, भिलाई और आसपास के ब्लॉकों से होते हैं — परिवार में गिरफ्तारी, पुलिस नोटिस, फ्रीज बैंक अकाउंट, चेक बाउंस या गड़बड़ हुए भू-अभिलेख से जूझ रहे लोग।',
       'तरीका सीधा है: कानून को आसान हिंदी या अंग्रेज़ी में समझाना, ईमानदारी से बताना कि क्या अर्जेंट है और क्या नहीं, समय का यथार्थ अनुमान देना, और कुछ भी दाखिल करने से पहले फीस बताना। किसी नतीजे का वादा कभी नहीं किया जाता — हर मामला अपने तथ्यों और न्यायालय पर निर्भर है।',
     ],
     practiceH: 'प्रैक्टिस के क्षेत्र',

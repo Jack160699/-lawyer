@@ -19,21 +19,21 @@ export function Header({ lang }: { lang: Lang }) {
   ]
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-night/95 text-white backdrop-blur supports-[backdrop-filter]:bg-night/85">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">
         {t.skip}
       </a>
       <div className="wrap flex h-16 items-center justify-between gap-3">
         <Link href={localePath(lang, '/')} className="group flex min-w-0 items-center gap-2.5 no-underline">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-board">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-night ring-1 ring-brass/40">
             <Emblem className="h-8 w-8" />
           </span>
           <span className="flex min-w-0 flex-col leading-tight">
-            <span className={`truncate text-[1.02rem] font-bold text-navy ${lang === 'en' ? 'font-display' : 'font-semibold'}`}>
+            <span className={`truncate font-display text-[1.05rem] font-semibold text-white`}>
               <span className="sm:hidden">{site.shortName[lang]}</span>
               <span className="hidden sm:inline">{site.name[lang]}</span>
             </span>
-            <span className="truncate text-xs text-slate">
+            <span className="truncate text-xs text-white/60">
               {lang === 'en' ? 'District Court Durg, Chhattisgarh' : 'जिला न्यायालय दुर्ग, छत्तीसगढ़'}
             </span>
           </span>
@@ -47,13 +47,13 @@ export function Header({ lang }: { lang: Lang }) {
                 key={n.href}
                 href={localePath(lang, n.href)}
                 aria-current={active ? 'page' : undefined}
-                className={`no-underline hover:text-navy ${active ? 'font-semibold text-navy' : 'text-slate'}`}
+                className={`no-underline hover:text-white ${active ? 'font-semibold text-white' : 'text-white/70'}`}
               >
                 {n.label}
               </Link>
             )
           })}
-          <a href={telHref} className="inline-flex items-center gap-1.5 font-semibold text-navy no-underline">
+          <a href={telHref} className="inline-flex items-center gap-1.5 font-semibold text-brass no-underline">
             <PhoneIcon className="h-4 w-4" />
             {site.phoneDisplay}
           </a>
@@ -65,17 +65,17 @@ export function Header({ lang }: { lang: Lang }) {
             hrefLang={other === 'en' ? 'en-IN' : 'hi-IN'}
             lang={other}
             aria-label={t.langSwitchLabel}
-            className="inline-flex h-10 items-center rounded-md border border-line bg-white px-3 text-sm font-semibold text-navy no-underline hover:border-navy"
+            className="inline-flex h-10 items-center rounded-full border border-white/20 bg-white/[0.06] px-3.5 text-sm font-semibold text-white no-underline hover:border-brass/60"
           >
-            <span className={lang === 'en' ? 'text-navy underline decoration-gold-rule decoration-2' : 'font-medium text-slate'}>EN</span>
-            <span className="mx-1.5 text-line" aria-hidden="true">|</span>
-            <span className={lang === 'hi' ? 'text-navy underline decoration-gold-rule decoration-2' : 'font-medium text-slate'}>हिंदी</span>
+            <span className={lang === 'en' ? 'text-brass' : 'font-medium text-white/60'}>EN</span>
+            <span className="mx-1.5 text-white/25" aria-hidden="true">|</span>
+            <span className={lang === 'hi' ? 'text-brass' : 'font-medium text-white/60'}>हिंदी</span>
           </Link>
         </div>
       </div>
 
       {/* Mobile secondary nav — two taps max to anything */}
-      <nav aria-label="Sections" className="border-t border-line md:hidden">
+      <nav aria-label="Sections" className="border-t border-white/10 md:hidden">
         <div className="wrap flex h-11 items-center gap-5 overflow-x-auto text-[0.95rem]">
           {nav.map((n) => {
             const active = base === n.href || base.startsWith(n.href + '/')
@@ -84,7 +84,7 @@ export function Header({ lang }: { lang: Lang }) {
                 key={n.href}
                 href={localePath(lang, n.href)}
                 aria-current={active ? 'page' : undefined}
-                className={`shrink-0 no-underline ${active ? 'font-semibold text-navy' : 'text-slate'}`}
+                className={`shrink-0 no-underline ${active ? 'font-semibold text-white' : 'text-white/65'}`}
               >
                 {n.label}
               </Link>

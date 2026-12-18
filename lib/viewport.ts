@@ -3,5 +3,5 @@ import type { Viewport } from 'next'
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#16294d',
+  themeColor: '#07142b',
 }
