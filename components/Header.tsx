@@ -31,7 +31,7 @@ function LangToggle({ lang, base }: { lang: Lang; base: string }) {
   const [active, setActive] = useState<Lang>(lang)
   const [nudge, setNudge] = useState(false)
 
-  // Every new visit (browser session) on a Hindi page: about 1s after load, the toggle glows, the gold
+  // Every new visit (browser session) on a Hindi page: about 1s after load, the toggle glows, the white
   // thumb peeks towards EN and a bubble explains it, for ~5.5s. Waits for the first-visit disclaimer.
   useEffect(() => {
     if (lang !== 'hi' || safeGet(NUDGE_KEY, 'session')) return
@@ -74,7 +74,7 @@ function LangToggle({ lang, base }: { lang: Lang; base: string }) {
       >
         <span
           aria-hidden="true"
-          className={`absolute bottom-[3px] left-[3px] top-[3px] w-[calc(50%-3px)] rounded-full bg-brass shadow-[0_1px_6px_rgba(214,178,106,0.4)] transition-transform duration-200 ease-out ${
+          className={`absolute bottom-[3px] left-[3px] top-[3px] w-[calc(50%-3px)] rounded-full bg-white shadow-[0_1px_6px_rgba(0,0,0,0.25)] transition-transform duration-200 ease-out ${
             active === 'en' ? 'translate-x-full' : 'translate-x-0'
           } ${nudge && active === 'hi' ? 'thumb-peek' : ''}`}
         />
@@ -144,9 +144,7 @@ export function Header({ lang }: { lang: Lang }) {
       </a>
       <div className="wrap flex h-16 items-center justify-between gap-3">
         <Link href={localePath(lang, '/')} className="group flex min-w-0 items-center gap-2.5 no-underline">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-night ring-1 ring-brass/40">
-            <Emblem className="h-8 w-8" />
-          </span>
+          <Emblem className="h-10 w-10 shrink-0" />
           <span className="flex min-w-0 flex-col">
             <span className="truncate py-[2px] font-display text-[1.02rem] font-semibold leading-[1.45] text-white">
               <span className="sm:hidden">{site.shortName[lang]}</span>
@@ -169,7 +167,7 @@ export function Header({ lang }: { lang: Lang }) {
               {n.label}
             </Link>
           ))}
-          <a href={telHref} className="inline-flex items-center gap-1.5 font-semibold text-brass no-underline">
+          <a href={telHref} className="inline-flex items-center gap-1.5 font-semibold text-white no-underline">
             <PhoneIcon className="h-4 w-4" />
             {site.phoneDisplay}
           </a>

@@ -111,18 +111,18 @@ export function HomePage({ lang }: { lang: Lang }) {
       {/* First screen: a full-bleed banner. One promise, two actions, three trust facts. */}
       <section className="banner-bg relative isolate overflow-hidden text-white">
         <div aria-hidden="true" className="banner-glow -z-10" />
-        <Emblem className="emblem-slow pointer-events-none absolute -right-[38%] top-[6%] -z-10 h-[34rem] w-[34rem] opacity-[0.07] sm:-right-24 sm:top-[-10%] sm:h-[44rem] sm:w-[44rem]" />
+        <Emblem className="pointer-events-none absolute -right-[38%] top-[6%] -z-10 h-[34rem] w-[34rem] opacity-[0.07] sm:-right-24 sm:top-[-10%] sm:h-[44rem] sm:w-[44rem]" />
         <div className="wrap flex min-h-[calc(100svh-4rem)] flex-col justify-between pb-6 pt-7 md:min-h-[calc(100svh-4rem)] md:pb-10 md:pt-16">
           <div className="my-auto grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_23rem]">
             <div className="max-w-2xl">
               <p style={{ ['--d' as string]: 0 }} className="rise inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pl-3 pr-3.5 text-[0.85rem] text-white/85">
-                <span className="live-dot relative h-2 w-2 rounded-full bg-[#3ddc84]" aria-hidden="true" />
+                <span className="live-dot relative h-2 w-2 rounded-full bg-[#34d399]" aria-hidden="true" />
                 {c.status}
               </p>
 
-              <p style={{ ['--d' as string]: 1 }} className="rise mt-7 flex items-center gap-3 font-display text-[1.02rem] font-semibold text-brass">
+              <p style={{ ['--d' as string]: 1 }} className="rise mt-7 flex items-center gap-3 font-display text-[1.02rem] font-semibold text-calm-light">
                 <span>{c.nameLine}</span>
-                <span aria-hidden="true" className="h-4 w-px bg-brass/50" />
+                <span aria-hidden="true" className="h-4 w-px bg-white/30" />
                 <span className="font-normal text-white/70">{c.courtLine}</span>
               </p>
 
@@ -152,7 +152,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                   className="btn glass press min-h-14 px-7 text-[1.05rem] text-white hover:bg-white/15"
                   data-cta="wa-hero"
                 >
-                  <WhatsAppIcon className="h-5 w-5 text-[#3ddc84]" />
+                  <WhatsAppIcon className="h-5 w-5 text-[#34d399]" />
                   {c.waCta}
                 </a>
               </div>
@@ -162,15 +162,13 @@ export function HomePage({ lang }: { lang: Lang }) {
             <aside style={{ ['--d' as string]: 3 }} className="rise glass hidden rounded-2xl p-7 lg:block">
               {photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={photo} alt={site.name[lang]} width={96} height={96} className="h-24 w-24 rounded-full border-2 border-brass object-cover" />
+                <img src={photo} alt={site.name[lang]} width={96} height={96} className="h-24 w-24 rounded-full border-2 border-white/50 object-cover" />
               ) : (
-                <span className="flex h-20 w-20 items-center justify-center rounded-full bg-night/60 ring-1 ring-brass/40">
-                  <Emblem className="h-16 w-16" />
-                </span>
+                <Emblem className="h-20 w-20" />
               )}
               <p className="mt-5 font-display text-2xl font-bold text-white">{site.name[lang]}</p>
               <p className="mt-1 text-white/70">{site.chamber.line1[lang]}</p>
-              <a href={telHref} className="mt-6 block font-display text-[2rem] font-bold tabular-nums tracking-tight text-brass no-underline">
+              <a href={telHref} className="mt-6 block font-display text-[2rem] font-bold tabular-nums tracking-tight text-white no-underline">
                 {site.phoneDisplay}
               </a>
               <p className="mt-1 text-sm text-white/60">{c.cardHours}</p>
@@ -196,10 +194,10 @@ export function HomePage({ lang }: { lang: Lang }) {
               <li key={q.slug} data-reveal style={{ ['--d' as string]: qi }}>
                 <Link
                   href={localePath(lang, `/situations/${q.slug}`)}
-                  className="press lift group flex h-full flex-col rounded-2xl border border-line bg-white p-4 no-underline shadow-[0_1px_2px_rgba(7,20,43,0.04)] hover:border-brass/60 sm:p-5"
+                  className="press lift group flex h-full flex-col rounded-2xl border border-line bg-white p-4 no-underline shadow-[0_1px_2px_rgba(7,20,43,0.04)] hover:border-calm-rule/70 sm:p-5"
                   data-cta="hero-situation"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-night text-brass">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-calm-wash text-calm">
                     <SituationIcon slug={q.slug} className="h-5 w-5" />
                   </span>
                   <span className="mt-4 font-display text-[1.08rem] font-semibold leading-snug text-navy">{q.t}</span>
@@ -222,12 +220,12 @@ export function HomePage({ lang }: { lang: Lang }) {
                 href={localePath(lang, `/situations/${s.slug}`)}
                 className="group grid grid-cols-[4px_1fr] gap-4 no-underline hover:bg-mist/60 focus-visible:bg-mist/60"
               >
-                <span aria-hidden="true" className={s.urgency === 'urgent' ? 'bg-gold-rule' : 'bg-transparent'} />
+                <span aria-hidden="true" className={s.urgency === 'urgent' ? 'bg-calm-rule' : 'bg-transparent'} />
                 <span className="py-4 pr-4">
                   <span className="block text-[1.08rem] font-semibold text-navy group-hover:underline">{s.query[lang]}</span>
                   <span className="mt-0.5 block text-[0.93rem] text-slate">
                     {s.label[lang]}
-                    {s.urgency === 'urgent' && <span className="ml-2 whitespace-nowrap font-medium text-gold">({c.urgent})</span>}
+                    {s.urgency === 'urgent' && <span className="ml-2 whitespace-nowrap font-medium text-calm">({c.urgent})</span>}
                   </span>
                 </span>
               </Link>
@@ -270,12 +268,12 @@ export function HomePage({ lang }: { lang: Lang }) {
             ))}
           </ol>
         </div>
-        <div aria-labelledby="bring-h" className="rounded-lg bg-gold-wash p-6">
+        <div aria-labelledby="bring-h" className="rounded-lg bg-calm-wash p-6">
           <h2 id="bring-h" className="h-section">{c.bringH}</h2>
           <ul className="mt-5 space-y-3">
             {c.bring.map((b) => (
               <li key={b} className="grid grid-cols-[1.25rem_1fr] gap-2">
-                <span aria-hidden="true" className="mt-[0.55em] h-2.5 w-2.5 rounded-sm border-2 border-gold" />
+                <span aria-hidden="true" className="mt-[0.55em] h-2.5 w-2.5 rounded-sm border-2 border-calm" />
                 <span>{b}</span>
               </li>
             ))}

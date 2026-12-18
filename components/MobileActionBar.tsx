@@ -36,7 +36,7 @@ export function MobileActionBar({ lang }: { lang: Lang }) {
       }`}
     >
       <div className="grid grid-cols-2 gap-2 p-2">
-        <a href={telHref} className="btn-navy press text-[0.95rem]" data-cta="call-bar" tabIndex={show ? 0 : -1}>
+        <a href={telHref} className="btn press bg-brass text-[0.95rem] font-bold text-night" data-cta="call-bar" tabIndex={show ? 0 : -1}>
           <PhoneIcon />
           {t.callNow}
         </a>

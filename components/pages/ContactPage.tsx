@@ -74,11 +74,11 @@ export function ContactPage({ lang }: { lang: Lang }) {
       </header>
 
       <div className="mt-6 grid gap-3 sm:max-w-xl sm:grid-cols-2">
-        <a href={telHref} className="btn-navy" data-cta="call-contact"><PhoneIcon />{site.phoneDisplay}</a>
+        <a href={telHref} className="btn sheen press bg-brass font-bold text-night hover:bg-brass-light" data-cta="call-contact"><PhoneIcon />{site.phoneDisplay}</a>
         <a href={waHref()} target="_blank" rel="noopener" className="btn-wa" data-cta="wa-contact"><WhatsAppIcon />{t.whatsappConsult}</a>
       </div>
 
-      <section aria-labelledby="urgent-h" className="prose-col mt-8 border-l-4 border-gold-rule bg-white py-4 pl-5 pr-4">
+      <section aria-labelledby="urgent-h" className="prose-col mt-8 border-l-4 border-calm-rule bg-white py-4 pl-5 pr-4">
         <h2 id="urgent-h" className="font-semibold">{c.urgentH}</h2>
         <p className="mt-1 text-slate">{c.urgent}</p>
       </section>
@@ -92,7 +92,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
             <ul className="mt-4 space-y-3">
               {c.before.map((b) => (
                 <li key={b} className="grid grid-cols-[1.25rem_1fr] gap-2">
-                  <span aria-hidden="true" className="mt-[0.55em] h-2.5 w-2.5 rounded-sm border-2 border-gold" />
+                  <span aria-hidden="true" className="mt-[0.55em] h-2.5 w-2.5 rounded-sm border-2 border-calm" />
                   <span>{b}</span>
                 </li>
               ))}

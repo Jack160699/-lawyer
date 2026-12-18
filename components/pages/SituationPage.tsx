@@ -56,13 +56,13 @@ export function SituationPage({ s, lang }: { s: Situation; lang: Lang }) {
           </header>
 
           {/* Direct answer — featured snippet / AI extraction target */}
-          <section id="short-answer" aria-label={t.shortAnswer} className="prose-col mt-6 border-l-4 border-gold-rule bg-white py-4 pl-5 pr-4 shadow-[0_1px_0_var(--color-line)]">
-            <h2 className="text-sm font-semibold text-gold">{t.shortAnswer}</h2>
+          <section id="short-answer" aria-label={t.shortAnswer} className="prose-col mt-6 border-l-4 border-calm-rule bg-white py-4 pl-5 pr-4 shadow-[0_1px_0_var(--color-line)]">
+            <h2 className="text-sm font-semibold text-calm">{t.shortAnswer}</h2>
             <p className="mt-1.5 text-[1.08rem] leading-relaxed text-ink">{c.answer}</p>
           </section>
 
           <div className="mt-5 hidden flex-wrap gap-3 md:flex">
-            <a href={telHref} className="btn-navy" data-cta="call-answer"><PhoneIcon />{t.callNow}</a>
+            <a href={telHref} className="btn sheen press bg-brass font-bold text-night hover:bg-brass-light" data-cta="call-answer"><PhoneIcon />{t.callNow}</a>
             <a href={waHref(s.waTopic)} target="_blank" rel="noopener" className="btn-wa" data-cta="wa-answer"><WhatsAppIcon />{t.whatsappConsult}</a>
           </div>
 
@@ -71,7 +71,7 @@ export function SituationPage({ s, lang }: { s: Situation; lang: Lang }) {
           {/* Next 24 hours */}
           <section id="next-24-hours" data-reveal aria-labelledby="next-24-h" className="prose-col mt-10">
             <h2 id="next-24-h" className="h-section">{t.next24}</h2>
-            {c.caution && <p className="mt-3 rounded-md bg-gold-wash px-4 py-3 text-[0.97rem] font-medium text-ink">{c.caution}</p>}
+            {c.caution && <p className="mt-3 rounded-md bg-calm-wash px-4 py-3 text-[0.97rem] font-medium text-ink">{c.caution}</p>}
             <ol className="mt-5 space-y-5">
               {c.steps.map((st, i) => (
                 <li key={st.title} className="grid grid-cols-[2.25rem_1fr] gap-3">
@@ -121,7 +121,7 @@ export function SituationPage({ s, lang }: { s: Situation; lang: Lang }) {
             <ul className="mt-5 space-y-3">
               {c.documents.map((d) => (
                 <li key={d} className="grid grid-cols-[1.25rem_1fr] gap-2">
-                  <span aria-hidden="true" className="mt-[0.55em] h-2.5 w-2.5 rounded-sm border-2 border-gold" />
+                  <span aria-hidden="true" className="mt-[0.55em] h-2.5 w-2.5 rounded-sm border-2 border-calm" />
                   <span>{d}</span>
                 </li>
               ))}
@@ -137,7 +137,7 @@ export function SituationPage({ s, lang }: { s: Situation; lang: Lang }) {
                 <li key={st.label} className="relative pb-6 pl-6 last:pb-0">
                   <span aria-hidden="true" className="absolute -left-[7px] top-[0.55em] h-3 w-3 rounded-full border-2 border-navy bg-paper" />
                   <h3 className="font-semibold">{st.label}</h3>
-                  <p className="text-sm font-medium text-gold">{st.time}</p>
+                  <p className="text-sm font-medium text-calm">{st.time}</p>
                   <p className="mt-1 text-[0.97rem] text-slate">{st.detail}</p>
                 </li>
               ))}
@@ -166,7 +166,7 @@ export function SituationPage({ s, lang }: { s: Situation; lang: Lang }) {
             <p className="text-lg font-semibold text-white">{site.name[lang]}</p>
             <p className="mt-1 text-white/80">{site.chamber.line1[lang]}, {site.chamber.landmark[lang]}</p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <a href={telHref} className="btn bg-white text-navy hover:bg-gold-wash" data-cta="call-end"><PhoneIcon />{site.phoneDisplay}</a>
+              <a href={telHref} className="btn sheen press bg-brass font-bold text-night hover:bg-brass-light" data-cta="call-end"><PhoneIcon />{site.phoneDisplay}</a>
               <a href={waHref(s.waTopic)} target="_blank" rel="noopener" className="btn-wa" data-cta="wa-end"><WhatsAppIcon />{t.whatsappConsult}</a>
             </div>
           </section>
@@ -199,7 +199,7 @@ export function SituationPage({ s, lang }: { s: Situation; lang: Lang }) {
               </ul>
             </nav>
             <div className="space-y-2">
-              <a href={telHref} className="btn-navy w-full" data-cta="call-rail"><PhoneIcon />{site.phoneDisplay}</a>
+              <a href={telHref} className="btn press w-full bg-brass font-bold text-night hover:bg-brass-light" data-cta="call-rail"><PhoneIcon />{site.phoneDisplay}</a>
               <a href={waHref(s.waTopic)} target="_blank" rel="noopener" className="btn-wa w-full" data-cta="wa-rail"><WhatsAppIcon />{t.whatsapp}</a>
             </div>
           </div>

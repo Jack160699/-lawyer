@@ -86,12 +86,12 @@ export function AboutPage({ lang }: { lang: Lang }) {
           {c.intro.map((p) => <p key={p}>{p}</p>)}
 
           <h2 className="h-section pt-6">{c.practiceH}</h2>
-          <ul className="list-disc space-y-1.5 pl-5 marker:text-gold-rule">
+          <ul className="list-disc space-y-1.5 pl-5 marker:text-calm-rule">
             {site.practiceAreas[lang].map((a) => <li key={a}>{a}</li>)}
           </ul>
 
           <h2 className="h-section pt-6">{c.courtsH}</h2>
-          <ul className="list-disc space-y-1.5 pl-5 marker:text-gold-rule">
+          <ul className="list-disc space-y-1.5 pl-5 marker:text-calm-rule">
             {site.courts[lang].map((a) => <li key={a}>{a}</li>)}
           </ul>
 
@@ -123,7 +123,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
             <PinIcon className="h-4 w-4" />{c.map}
           </a>
           <div className="mt-5 grid gap-2">
-            <a href={telHref} className="btn-navy"><PhoneIcon />{site.phoneDisplay}</a>
+            <a href={telHref} className="btn press bg-brass font-bold text-night hover:bg-brass-light"><PhoneIcon />{site.phoneDisplay}</a>
             <a href={waHref()} target="_blank" rel="noopener" className="btn-wa"><WhatsAppIcon />{t.whatsappConsult}</a>
           </div>
         </aside>

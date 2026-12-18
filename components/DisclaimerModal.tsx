@@ -53,7 +53,7 @@ export function DisclaimerModal({ lang }: { lang: Lang }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="bci-title"
-        className="max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-lg border-t-4 border-gold-rule bg-white p-4 shadow-xl sm:p-6"
+        className="max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-lg border-t-4 border-calm-rule bg-white p-4 shadow-xl sm:p-6"
       >
         <h2 id="bci-title" className="text-lg font-semibold">{t.title}</h2>
         <p className="mt-2 text-[0.95rem] text-slate">{t.short}</p>

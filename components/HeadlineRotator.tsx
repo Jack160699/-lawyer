@@ -16,7 +16,7 @@ export function HeadlineRotator({ words, interval = 2300 }: { words: string[]; i
     <span aria-hidden="true" className="rotator relative block">
       {/* invisible sizer keeps the line height steady */}
       <span className="invisible block whitespace-nowrap">{words.reduce((a, b) => (b.length > a.length ? b : a))}</span>
-      <span key={i} className="rotator-word absolute inset-x-0 top-0 block whitespace-nowrap text-brass">
+      <span key={i} className="rotator-word absolute inset-x-0 top-0 block whitespace-nowrap text-calm-light">
         {words[i]}
       </span>
     </span>

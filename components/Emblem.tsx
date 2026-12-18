@@ -1,37 +1,27 @@
-type Props = { className?: string; title?: string; tone?: 'gold' | 'navy' }
+type Props = { className?: string; title?: string }
 
 /**
- * Chamber emblem: scales of justice inside a double ring, drawn like an engraving.
- * Original mark (not the Bar Council or State emblem, which may not be used).
+ * Advocate's mark: a black coat with the two white advocate bands, as worn in Indian courts
+ * (the same sign advocates use on visiting cards and car stickers). Original drawing; not the
+ * Bar Council or State emblem, which may not be used. A thin white ring keeps it visible on navy.
  */
-export function Emblem({ className = 'h-12 w-12', title, tone = 'gold' }: Props) {
-  const c = tone === 'gold' ? '#D4AF5A' : '#16294D'
+export function Emblem({ className = 'h-12 w-12', title }: Props) {
   return (
     <svg
       className={className}
       viewBox="0 0 64 64"
-      fill="none"
-      stroke={c}
-      strokeLinecap="round"
-      strokeLinejoin="round"
       role={title ? 'img' : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}
     >
-      <circle cx="32" cy="32" r="30" strokeWidth="2" />
-      <circle cx="32" cy="32" r="26.6" strokeWidth="0.8" />
-      {/* finial and pillar */}
-      <circle cx="32" cy="15.2" r="1.9" fill={c} stroke="none" />
-      <path d="M32 17.5V45" strokeWidth="2.2" />
-      {/* beam */}
-      <path d="M17.5 21.5Q32 18.6 46.5 21.5" strokeWidth="2" />
-      {/* chains */}
-      <path d="M17.5 21.5L12.2 33.2M17.5 21.5L22.8 33.2M46.5 21.5L41.2 33.2M46.5 21.5L51.8 33.2" strokeWidth="1.1" />
-      {/* pans */}
-      <path d="M10.8 33.2H24.2Q22.6 38.6 17.5 38.6Q12.4 38.6 10.8 33.2Z" fill={c} stroke="none" />
-      <path d="M39.8 33.2H53.2Q51.6 38.6 46.5 38.6Q41.4 38.6 39.8 33.2Z" fill={c} stroke="none" />
-      {/* base */}
-      <path d="M26 45H38L40.5 49.2H23.5Z" fill={c} stroke="none" />
+      <circle cx="32" cy="32" r="30" fill="#15171C" />
+      {/* coat lapels meeting the collar */}
+      <path d="M17.5 5.5L26.2 15.4M46.5 5.5L37.8 15.4" fill="none" stroke="#FFFFFF" strokeOpacity="0.55" strokeWidth="2" strokeLinecap="round" />
+      {/* collar strip and the two bands */}
+      <rect x="24" y="14.2" width="16" height="4.4" rx="1.6" fill="#FFFFFF" />
+      <path d="M24.6 20H31.1L30.8 49Q30.8 51 28.8 51H26Q24 51 24.1 49Z" fill="#FFFFFF" />
+      <path d="M32.9 20H39.4L39.9 49Q40 51 38 51H35.2Q33.2 51 33.2 49Z" fill="#FFFFFF" />
+      <circle cx="32" cy="32" r="30.6" fill="none" stroke="#FFFFFF" strokeOpacity="0.9" strokeWidth="1.4" />
     </svg>
   )
 }
