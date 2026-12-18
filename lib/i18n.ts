@@ -57,6 +57,8 @@ export const ui = {
     },
     disclaimer: {
       title: 'Disclaimer',
+      short: 'This website gives general legal information. It is not an advertisement or solicitation, and reading it does not make you a client.',
+      more: 'Read full disclaimer',
       body: [
         'The Bar Council of India does not permit advocates to advertise or solicit work. This website is not an advertisement or solicitation.',
         'By continuing, you confirm that you are visiting on your own to learn about the law, that no one from this office has contacted you or offered any inducement, and that you understand the content here is general information, not legal advice.',
@@ -107,6 +109,8 @@ export const ui = {
     },
     disclaimer: {
       title: 'अस्वीकरण (Disclaimer)',
+      short: 'यह वेबसाइट सामान्य कानूनी जानकारी देती है। यह विज्ञापन या आग्रह नहीं है, और इसे पढ़ने से आप मुवक्किल नहीं बनते।',
+      more: 'पूरा अस्वीकरण पढ़ें',
       body: [
         'बार काउंसिल ऑफ इंडिया के नियमों के अनुसार अधिवक्ता विज्ञापन या काम के लिए आग्रह नहीं कर सकते। यह वेबसाइट विज्ञापन या आग्रह नहीं है।',
         'आगे बढ़कर आप पुष्टि करते हैं कि आप स्वयं कानूनी जानकारी के लिए आए हैं, इस कार्यालय की ओर से आपसे कोई संपर्क या प्रलोभन नहीं दिया गया, और आप समझते हैं कि यहां दी गई सामग्री सामान्य जानकारी है, कानूनी सलाह नहीं।',
