@@ -18,6 +18,8 @@ export const site = {
   enrolment: '', // e.g. 'CG/1234/2015' (State Bar Council of Chhattisgarh)
   qualifications: { en: '', hi: '' }, // e.g. { en: 'B.A., LL.B.', hi: 'बी.ए., एलएल.बी.' }
   email: '',
+  // Optional portrait shown on the homepage nameplate, e.g. '/vinod-nirmalkar.jpg' placed in /public (square, at least 400x400).
+  photo: '',
 
   chamber: {
     // TODO: exact chamber / seat number inside the court complex

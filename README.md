@@ -8,6 +8,7 @@ This is a Next.js 16 (App Router), React 19 and Tailwind CSS 4 site. All pages a
 
 1. **`lib/site.ts`** holds the advocate's details:
    - `phone`, `whatsapp`, `phoneDisplay` are set to +91 88173 38008.
+   - `photo` (optional): put a square portrait in `public/` (for example `public/vinod-nirmalkar.jpg`) and set `photo: '/vinod-nirmalkar.jpg'`. It replaces the emblem on the homepage nameplate.
    - `enrolment`, `qualifications`, `email` are optional. They only appear on the site once you fill them in.
    - `chamber.line1`: the exact chamber or seat number.
    - `hours`: the real chamber timings.

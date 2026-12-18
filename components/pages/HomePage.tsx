@@ -3,25 +3,26 @@ import { localePath, ui } from '@/lib/i18n'
 import { site, telHref, waHref, type Lang } from '@/lib/site'
 import { situationsMeta } from '@/data/situations/meta'
 import { CallbackForm } from '../CallbackForm'
-import { PhoneIcon, PinIcon, WhatsAppIcon } from '../Icons'
+import { PhoneIcon, WhatsAppIcon } from '../Icons'
+import { Emblem } from '../Emblem'
 
 const copy = {
   en: {
-    h1: 'Clear legal guidance for urgent matters in Durg & Bhilai',
-    sub: 'दुर्ग और भिलाई में अर्जेंट कानूनी मामलों के लिए साफ़, सीधी जानकारी',
-    lead: 'Arrest, a police notice, a frozen bank account, a cheque bounce notice — start with what is happening to you. Each guide below explains, in plain words, what the law says and what to do in the next 24 hours.',
-    role: 'Advocate Vinod Nirmalkar, District Court Durg',
-    heroLead: 'Someone arrested, a police notice, or your bank account frozen? Speak to an advocate today and know exactly what to do in the next 24 hours.',
-    callCta: 'Call',
-    waCta: 'WhatsApp your problem',
-    reply: 'Talk in Hindi or English. Calls answered Mon–Sat; for an arrest, call any time.',
-    quickH: 'Or tap what is happening to you',
+    plateTitle: 'Advocate',
+    plateName: 'Vinod Nirmalkar',
+    plateCourt: 'District & Sessions Court, Durg',
+    hook: 'Legal trouble in Durg or Bhilai? Speak to the advocate today.',
+    callCta: 'Call now',
+    waCta: 'WhatsApp',
+    reply: 'Hindi or English. For an arrest, call any time.',
+    quickH: 'What has happened?',
     quick: [
       { slug: 'bail-after-fir-durg', t: 'Someone arrested' },
       { slug: 'anticipatory-bail-durg', t: 'Fear of arrest' },
       { slug: 'bank-account-freeze-cyber-crime-durg', t: 'Bank account frozen' },
       { slug: 'court-notice-summon-durg', t: 'Police / court notice' },
     ],
+    lead: 'Arrest, a police notice, a frozen bank account, a cheque bounce notice — start with what is happening to you. Each guide below explains, in plain words, what the law says and what to do in the next 24 hours.',
     selectorH: 'What situation are you facing right now?',
     urgent: 'Act within hours',
     allSituations: 'See all situations',
@@ -48,21 +49,21 @@ const copy = {
     ],
   },
   hi: {
-    h1: 'दुर्ग और भिलाई में अर्जेंट कानूनी मामलों के लिए साफ़ मार्गदर्शन',
-    sub: 'Clear legal guidance for urgent matters in Durg & Bhilai',
-    lead: 'गिरफ्तारी, पुलिस नोटिस, फ्रीज बैंक अकाउंट, चेक बाउंस नोटिस — जो आपके साथ हो रहा है, वहीं से शुरू करें। नीचे की हर गाइड आसान भाषा में बताती है कि कानून क्या कहता है और अगले 24 घंटे में क्या करना है।',
-    role: 'अधिवक्ता विनोद निर्मलकर, जिला न्यायालय दुर्ग',
-    heroLead: 'किसी की गिरफ्तारी हुई, पुलिस नोटिस आया, या बैंक अकाउंट फ्रीज हो गया? आज ही अधिवक्ता से बात करें और जानें कि अगले 24 घंटे में ठीक क्या करना है।',
-    callCta: 'कॉल करें',
-    waCta: 'WhatsApp पर अपनी समस्या भेजें',
-    reply: 'हिंदी या अंग्रेज़ी में बात करें। सोम–शनि कॉल का जवाब; गिरफ्तारी हो तो किसी भी समय कॉल करें।',
-    quickH: 'या जो आपके साथ हो रहा है, उस पर टैप करें',
+    plateTitle: 'अधिवक्ता',
+    plateName: 'विनोद निर्मलकर',
+    plateCourt: 'जिला एवं सत्र न्यायालय, दुर्ग',
+    hook: 'दुर्ग-भिलाई में कानूनी परेशानी? आज ही अधिवक्ता से बात करें।',
+    callCta: 'अभी कॉल करें',
+    waCta: 'WhatsApp',
+    reply: 'हिंदी या अंग्रेज़ी में। गिरफ्तारी हो तो किसी भी समय कॉल करें।',
+    quickH: 'क्या हुआ है?',
     quick: [
       { slug: 'bail-after-fir-durg', t: 'किसी की गिरफ्तारी हुई' },
       { slug: 'anticipatory-bail-durg', t: 'गिरफ्तारी का डर' },
       { slug: 'bank-account-freeze-cyber-crime-durg', t: 'बैंक अकाउंट फ्रीज' },
       { slug: 'court-notice-summon-durg', t: 'पुलिस / कोर्ट नोटिस' },
     ],
+    lead: 'गिरफ्तारी, पुलिस नोटिस, फ्रीज बैंक अकाउंट, चेक बाउंस नोटिस — जो आपके साथ हो रहा है, वहीं से शुरू करें। नीचे की हर गाइड आसान भाषा में बताती है कि कानून क्या कहता है और अगले 24 घंटे में क्या करना है।',
     selectorH: 'आप अभी किस स्थिति का सामना कर रहे हैं?',
     urgent: 'घंटों में कदम ज़रूरी',
     allSituations: 'सभी स्थितियां देखें',
@@ -93,44 +94,78 @@ const copy = {
 export function HomePage({ lang }: { lang: Lang }) {
   const c = copy[lang]
   const t = ui[lang]
-  const other: Lang = lang === 'en' ? 'hi' : 'en'
+  const photo = site.photo as string
 
   return (
     <>
-      {/* Hero: first screen on a phone = who, what to do, two big buttons, four shortcuts */}
-      <section className="relative overflow-hidden bg-navy text-white">
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gold-rule" />
-        <div className="wrap pb-8 pt-7 sm:pb-14 sm:pt-14">
-          <div className="max-w-3xl">
-            <p className="flex items-center gap-1.5 text-[0.9rem] text-white/75">
-              <PinIcon className="h-4 w-4 shrink-0 text-gold-rule" />
-              {c.role}
-            </p>
-            <h1 className="mt-3 text-[1.85rem] font-semibold leading-[1.2] tracking-tight text-white sm:text-5xl">{c.h1}</h1>
-            <p lang={other} className="mt-2 text-[1rem] text-white/65 sm:text-lg">{c.sub}</p>
-            <p className="mt-4 text-[1.05rem] leading-relaxed text-white/90 sm:text-lg">{c.heroLead}</p>
+      {/* First screen = the chamber nameplate as a poster, then one line and two buttons */}
+      <section className="bg-paper">
+        <div className="wrap pb-6 pt-5 sm:pb-12 sm:pt-10">
+          <div className="mx-auto max-w-lg">
+            <div className="plate-board relative rounded-[12px] p-2.5">
+              {['left-[7px] top-[7px]', 'right-[7px] top-[7px]', 'bottom-[7px] left-[7px]', 'bottom-[7px] right-[7px]'].map((pos) => (
+                <span key={pos} aria-hidden="true" className={`plate-screw absolute h-[7px] w-[7px] rounded-full ${pos}`} />
+              ))}
+              <div className="rounded-[7px] border-2 border-brass/85 p-[5px]">
+                <div className="rounded-[4px] border border-brass/45 px-5 pb-6 pt-6 text-center sm:px-8 sm:pb-8 sm:pt-8">
+                  {photo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={photo}
+                      alt={site.name[lang]}
+                      width={88}
+                      height={88}
+                      className="mx-auto h-[88px] w-[88px] rounded-full border-2 border-brass object-cover"
+                    />
+                  ) : (
+                    <Emblem className="mx-auto h-[60px] w-[60px] sm:h-[72px] sm:w-[72px]" />
+                  )}
+                  <h1 className="mt-4 text-white">
+                    <span className="block font-display text-[1.02rem] font-bold text-brass-light">{c.plateTitle}</span>
+                    <span className="mt-0.5 block font-display text-[2.05rem] font-extrabold leading-[1.15] tracking-[0.005em] text-white sm:text-[2.6rem]">
+                      {c.plateName}
+                    </span>
+                  </h1>
+                  <p className="mt-2 text-[0.95rem] text-brass-light/90">{c.plateCourt}</p>
 
-            <div className="mt-6 grid gap-3 sm:max-w-xl sm:grid-cols-2">
-              <a href={telHref} className="btn min-h-14 bg-white text-[1.05rem] text-navy shadow-lg shadow-black/20 hover:bg-gold-wash" data-cta="call-hero">
+                  <div aria-hidden="true" className="mx-auto mt-5 w-24 border-t border-b border-brass/70 pt-[3px]" />
+
+                  <a
+                    href={telHref}
+                    className="mt-4 inline-flex items-center gap-2.5 font-display text-[1.85rem] font-extrabold lining-nums tabular-nums leading-none tracking-[0.02em] text-brass no-underline sm:text-[2.2rem]"
+                    data-cta="call-plate"
+                    aria-label={`${c.callCta} ${site.phoneDisplay}`}
+                  >
+                    <PhoneIcon className="h-6 w-6 shrink-0" />
+                    {site.phoneDisplay.replace('+91 ', '')}
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <p className="mt-6 text-center font-display text-[1.25rem] font-bold leading-snug text-navy sm:text-[1.45rem]">{c.hook}</p>
+
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <a href={telHref} className="btn-navy min-h-14 text-[1.05rem] shadow-md shadow-navy/20" data-cta="call-hero">
                 <PhoneIcon />
-                {c.callCta} {site.phoneDisplay}
+                {c.callCta}
               </a>
-              <a href={waHref()} target="_blank" rel="noopener" className="btn-wa min-h-14 text-[1.05rem] shadow-lg shadow-black/20" data-cta="wa-hero">
+              <a href={waHref()} target="_blank" rel="noopener" className="btn-wa min-h-14 text-[1.05rem] shadow-md shadow-wa/20" data-cta="wa-hero">
                 <WhatsAppIcon />
                 {c.waCta}
               </a>
             </div>
-            <p className="mt-3 text-[0.88rem] text-white/65">{c.reply}</p>
+            <p className="mt-3 text-center text-[0.88rem] text-slate">{c.reply}</p>
           </div>
 
-          <nav aria-labelledby="quick-h" className="mt-8 max-w-3xl">
-            <h2 id="quick-h" className="text-[0.95rem] font-medium text-white/80">{c.quickH}</h2>
+          <nav aria-labelledby="quick-h" className="mx-auto mt-9 max-w-lg sm:max-w-3xl">
+            <h2 id="quick-h" className="text-center font-display text-[1.15rem] font-bold">{c.quickH}</h2>
             <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
               {c.quick.map((q) => (
                 <li key={q.slug}>
                   <Link
                     href={localePath(lang, `/situations/${q.slug}`)}
-                    className="flex h-full min-h-14 items-center rounded-md border border-white/20 bg-white/[0.07] px-3.5 py-3 text-[0.97rem] font-semibold leading-snug text-white no-underline hover:border-gold-rule hover:bg-white/[0.12]"
+                    className="flex h-full min-h-[3.75rem] items-center justify-center rounded-md border border-line bg-white px-3 py-3 text-center text-[0.97rem] font-semibold leading-snug text-navy no-underline shadow-[0_1px_0_var(--color-line)] hover:border-navy"
                     data-cta="hero-situation"
                   >
                     {q.t}

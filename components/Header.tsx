@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { basePath, localePath, ui } from '@/lib/i18n'
 import { site, telHref, type Lang } from '@/lib/site'
 import { PhoneIcon } from './Icons'
+import { Emblem } from './Emblem'
 
 export function Header({ lang }: { lang: Lang }) {
   const pathname = usePathname() || '/'
@@ -23,10 +24,18 @@ export function Header({ lang }: { lang: Lang }) {
         {t.skip}
       </a>
       <div className="wrap flex h-16 items-center justify-between gap-3">
-        <Link href={localePath(lang, '/')} className="group flex min-w-0 flex-col leading-tight no-underline">
-          <span className="truncate text-[1.05rem] font-semibold text-navy">{site.name[lang]}</span>
-          <span className="truncate text-xs text-slate">
-            {lang === 'en' ? 'District Court Durg, Chhattisgarh' : 'जिला न्यायालय दुर्ग, छत्तीसगढ़'}
+        <Link href={localePath(lang, '/')} className="group flex min-w-0 items-center gap-2.5 no-underline">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-board">
+            <Emblem className="h-8 w-8" />
+          </span>
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span className={`truncate text-[1.02rem] font-bold text-navy ${lang === 'en' ? 'font-display' : 'font-semibold'}`}>
+              <span className="sm:hidden">{site.shortName[lang]}</span>
+              <span className="hidden sm:inline">{site.name[lang]}</span>
+            </span>
+            <span className="truncate text-xs text-slate">
+              {lang === 'en' ? 'District Court Durg, Chhattisgarh' : 'जिला न्यायालय दुर्ग, छत्तीसगढ़'}
+            </span>
           </span>
         </Link>
 

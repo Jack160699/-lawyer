@@ -1,4 +1,6 @@
 import '../globals.css'
+import '@fontsource/martel/700.css'
+import '@fontsource/martel/800.css'
 import { Shell } from '@/components/Shell'
 import { site } from '@/lib/site'
 import type { Metadata } from 'next'
