@@ -156,8 +156,12 @@
   animation: bubble-in 0.28s ease-out both, bubble-bob 1.6s ease-in-out 0.4s 3;
 }
 
+/* Same line box in both languages so the banner lays out identically in Hindi and English */
+.h1-display,
 html:lang(hi) .h1-display {
-  line-height: 1.2;
+  line-height: 1.16;
+}
+html:lang(hi) .h1-display {
   letter-spacing: 0;
 }
 

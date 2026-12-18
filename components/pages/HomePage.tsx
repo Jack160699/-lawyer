@@ -13,13 +13,13 @@ const copy = {
     status: 'Arrest? Call any time',
     nameLine: 'Adv. Vinod Nirmal',
     courtLine: 'District Court Durg',
-    h1Lead: 'Urgent help in Durg & Bhilai for',
-    h1Words: ['bail', 'anticipatory bail', 'bank unfreeze', 'police notices', 'legal help'],
+    h1Lead: 'Durg-Bhilai, urgent',
+    h1Words: ['bail', 'anticipatory bail', 'bank unfreeze', 'notice replies', 'legal help'],
     h1Full: 'Urgent help in Durg & Bhilai for bail, anticipatory bail, frozen bank accounts, police notices and legal help',
     sub: 'Bail, police notice, frozen bank account. Talk to an advocate today.',
     callCta: 'Call',
     waCta: 'WhatsApp',
-    facts: ['Chamber at District Court Durg', 'High Court Bilaspur matters', 'Hindi & English'],
+    facts: ['Chamber at Durg Court', 'High Court Bilaspur', 'Hindi and English'],
     cardHours: 'Mon–Sat, 10:30 AM – 5 PM at court',
     quickH: 'What has happened?',
     quick: [
@@ -64,7 +64,7 @@ const copy = {
     sub: 'जमानत, पुलिस नोटिस, फ्रीज बैंक अकाउंट। आज ही अधिवक्ता से बात करें।',
     callCta: 'कॉल',
     waCta: 'WhatsApp',
-    facts: ['जिला न्यायालय दुर्ग में चैंबर', 'हाईकोर्ट बिलासपुर के मामले', 'हिंदी और अंग्रेज़ी'],
+    facts: ['दुर्ग कोर्ट में चैंबर', 'हाईकोर्ट बिलासपुर', 'हिंदी और अंग्रेज़ी'],
     cardHours: 'सोम–शनि, सुबह 10:30 – शाम 5 बजे, कोर्ट में',
     quickH: 'क्या हुआ है?',
     quick: [
@@ -115,21 +115,21 @@ export function HomePage({ lang }: { lang: Lang }) {
         <div className="wrap flex min-h-[calc(92svh-4rem)] flex-col justify-between pb-6 pt-8 md:min-h-[calc(100svh-4rem)] md:pb-10 md:pt-16">
           <div className="my-auto grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_23rem]">
             <div className="max-w-2xl">
-              <p style={{ ['--d' as string]: 0 }} className="rise inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pl-3 pr-3.5 text-[0.85rem] text-white/85">
+              <p style={{ ['--d' as string]: 0 }} className="rise inline-flex h-9 items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] pl-3 pr-3.5 text-[0.85rem] leading-none text-white/85">
                 <span className="live-dot relative h-2 w-2 rounded-full bg-[#34d399]" aria-hidden="true" />
                 {c.status}
               </p>
 
-              <p style={{ ['--d' as string]: 1 }} className="rise mt-7 flex items-center gap-3 font-display text-[1.02rem] font-semibold text-calm-light">
+              <p style={{ ['--d' as string]: 1 }} className="rise mt-7 flex h-7 items-center gap-3 font-display text-[1.02rem] font-semibold leading-none text-calm-light">
                 <span>{c.nameLine}</span>
                 <span aria-hidden="true" className="h-4 w-px bg-white/30" />
                 <span className="font-normal text-white/70">{c.courtLine}</span>
               </p>
 
-              <h1 className="h1-display mt-3 font-display text-[clamp(2.05rem,9vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.02em] text-white">
+              <h1 className="h1-display mt-3 font-display text-[clamp(2.05rem,9vw,4.5rem)] font-bold tracking-[-0.02em] text-white">
                 <span className="sr-only">{c.h1Full}</span>
                 <span aria-hidden="true" className="line-mask">
-                  <span style={{ ['--d' as string]: 2 }}>{c.h1Lead}</span>
+                  <span style={{ ['--d' as string]: 2 }} className="whitespace-nowrap">{c.h1Lead}</span>
                 </span>
                 <span aria-hidden="true" className="line-mask">
                   <span style={{ ['--d' as string]: 3 }}>
@@ -137,7 +137,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                   </span>
                 </span>
               </h1>
-              <p style={{ ['--d' as string]: 4 }} className="rise mt-5 max-w-xl text-[1.08rem] leading-relaxed text-white/75 sm:text-xl">{c.sub}</p>
+              <p style={{ ['--d' as string]: 4 }} className="rise mt-5 max-w-xl text-[1.08rem] leading-[1.7] text-white/75 sm:text-xl">{c.sub}</p>
 
               <div style={{ ['--d' as string]: 5 }} data-hero-cta className="rise mt-8 grid gap-3 sm:flex sm:flex-wrap">
                 <a
@@ -178,9 +178,9 @@ export function HomePage({ lang }: { lang: Lang }) {
             </aside>
           </div>
 
-          <ul style={{ ['--d' as string]: 7 }} className="rise mt-8 grid grid-cols-3 border-t border-white/12 pt-5 text-[0.8rem] leading-snug text-white/70 sm:text-[0.95rem]">
+          <ul style={{ ['--d' as string]: 7 }} className="rise mt-8 grid grid-cols-3 border-t border-white/12 pt-5 text-[0.8rem] leading-[1.45] text-white/70 sm:text-[0.95rem]">
             {c.facts.map((f, i) => (
-              <li key={f} className={`pr-3 ${i > 0 ? 'border-l border-white/12 pl-3' : ''}`}>
+              <li key={f} className={`min-h-[2.9em] pr-3 sm:min-h-0 ${i > 0 ? 'border-l border-white/12 pl-3' : ''}`}>
                 {f}
               </li>
             ))}
