@@ -13,12 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/contact', lastModified: site.lastReviewed, priority: 0.7 },
   ]
   return entries.flatMap((e) =>
-    (['en', 'hi'] as const).map((lang) => ({
+    (['hi', 'en'] as const).map((lang) => ({
       url: abs(localePath(lang, e.path)),
       lastModified: e.lastModified,
       changeFrequency: 'monthly' as const,
-      priority: lang === 'en' ? e.priority : Math.max(0.1, e.priority - 0.1),
-      alternates: { languages: { 'en-IN': abs(localePath('en', e.path)), 'hi-IN': abs(localePath('hi', e.path)) } },
+      priority: lang === 'hi' ? e.priority : Math.max(0.1, e.priority - 0.1),
+      alternates: { languages: { 'hi-IN': abs(localePath('hi', e.path)), 'en-IN': abs(localePath('en', e.path)) } },
     })),
   )
 }

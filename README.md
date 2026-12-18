@@ -2,7 +2,7 @@
 
 Live: https://advocatevinodnirmal.vercel.app (Vercel project `advocate-vinod-nirmal`, auto-deploys on every push to `main`).
 
-This is a Next.js 16 (App Router), React 19 and Tailwind CSS 4 site. All pages are pre-rendered at build time. The only server code is the callback API. Every page exists in English at `/…` and in Hindi at `/hi/…`, with matching `hreflang` tags.
+This is a Next.js 16 (App Router), React 19 and Tailwind CSS 4 site. All pages are pre-rendered at build time. The only server code is the callback API. Hindi is the default language: every page is at `/…` in Hindi and at `/en/…` in English, with matching `hreflang` tags (x-default points to Hindi). Old `/hi/…` links redirect to the root.
 
 ## Before going live: what you must fill in
 
@@ -28,8 +28,8 @@ To deploy on Vercel, import the repo and add the env vars. No other configuratio
 ## Structure
 
 ```
-app/(en)/…            English routes (root layout: <html lang="en-IN">)
-app/(hi)/hi/…         Hindi routes   (root layout: <html lang="hi-IN">)
+app/(hi)/…            Hindi routes, default (root layout: <html lang="hi-IN">)
+app/(en)/en/…         English routes        (root layout: <html lang="en-IN">)
 app/api/callback      2-field form handler: validation, honeypot, rate limit, Telegram/webhook
 app/sitemap.ts        en + hi URLs with hreflang alternates (published pages only)
 app/robots.ts         allows search engines and AI answer engines; blocks /api

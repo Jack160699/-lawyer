@@ -1,4 +1,4 @@
-import '../globals.css'
+import '../../globals.css'
 import '@fontsource-variable/anek-devanagari/wght.css'
 import { Shell } from '@/components/Shell'
 import { site } from '@/lib/site'

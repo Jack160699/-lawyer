@@ -189,7 +189,7 @@ export function SituationPage({ s, lang }: { s: Situation; lang: Lang }) {
 
         {/* Desktop rail */}
         <aside className="hidden lg:block">
-          <div className="sticky top-24 space-y-6">
+          <div className="sticky top-6 space-y-6">
             <nav aria-label={t.onThisPage} className="rounded-lg border border-line bg-white p-5">
               <p className="text-sm font-semibold text-navy">{t.onThisPage}</p>
               <ul className="mt-3 space-y-2 text-[0.93rem]">

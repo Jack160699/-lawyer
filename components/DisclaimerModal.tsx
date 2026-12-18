@@ -42,6 +42,7 @@ export function DisclaimerModal({ lang }: { lang: Lang }) {
       /* private mode: just close */
     }
     setOpen(false)
+    window.dispatchEvent(new Event('bci-accepted'))
   }
 
   if (!open) return null

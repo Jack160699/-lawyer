@@ -9,14 +9,14 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="en-IN">
+    <html lang="hi-IN">
       <body>
         <main className="wrap py-20">
-          <h1 className="text-3xl font-semibold">This page does not exist</h1>
-          <p className="mt-2 text-slate">यह पेज उपलब्ध नहीं है।</p>
+          <h1 className="text-3xl font-semibold">यह पेज उपलब्ध नहीं है</h1>
+          <p className="mt-2 text-slate" lang="en">This page does not exist.</p>
           <p className="mt-6 flex gap-4">
-            <Link href="/situations" className="btn-navy">See all situations</Link>
-            <Link href="/hi/situations" className="btn-ghost">सभी स्थितियां</Link>
+            <Link href="/situations" className="btn-navy">सभी स्थितियां</Link>
+            <Link href="/en/situations" className="btn-ghost">See all situations</Link>
           </p>
         </main>
       </body>

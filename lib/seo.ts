@@ -27,7 +27,7 @@ export function buildMetadata({ lang, path, title, description, noindex, keyword
     keywords,
     alternates: {
       canonical: url,
-      languages: { 'en-IN': enUrl, 'hi-IN': hiUrl, 'x-default': enUrl },
+      languages: { 'hi-IN': hiUrl, 'en-IN': enUrl, 'x-default': hiUrl },
     },
     openGraph: {
       type,

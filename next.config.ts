@@ -5,6 +5,13 @@ const nextConfig: NextConfig = {
   experimental: {
     globalNotFound: true,
   },
+  // Hindi moved from /hi to the root; keep old links working
+  async redirects() {
+    return [
+      { source: '/hi', destination: '/', permanent: true },
+      { source: '/hi/:path*', destination: '/:path*', permanent: true },
+    ]
+  },
   async headers() {
     return [
       {

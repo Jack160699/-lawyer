@@ -106,7 +106,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       {/* First screen: a full-bleed banner. One promise, two actions, three trust facts. */}
       <section className="banner-bg relative isolate overflow-hidden text-white">
         <Emblem className="pointer-events-none absolute -right-[38%] top-[6%] -z-10 h-[34rem] w-[34rem] opacity-[0.07] sm:-right-24 sm:top-[-10%] sm:h-[44rem] sm:w-[44rem]" />
-        <div className="wrap flex min-h-[calc(100svh-6.75rem)] flex-col justify-between pb-6 pt-7 md:min-h-[calc(100svh-4rem)] md:pb-10 md:pt-16">
+        <div className="wrap flex min-h-[calc(100svh-4rem)] flex-col justify-between pb-6 pt-7 md:min-h-[calc(100svh-4rem)] md:pb-10 md:pt-16">
           <div className="my-auto grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_23rem]">
             <div className="max-w-2xl">
               <p className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pl-3 pr-3.5 text-[0.85rem] text-white/85">

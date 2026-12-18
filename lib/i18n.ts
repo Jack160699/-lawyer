@@ -1,21 +1,22 @@
 import type { Lang } from './site'
 
-/** '/about' -> '/hi/about' for Hindi; '/' -> '/hi' */
+/** Hindi is the default language and lives at the root; English lives under /en.
+ *  '/about' -> '/about' (hi) or '/en/about' (en); '/' -> '/' (hi) or '/en' (en) */
 export function localePath(lang: Lang, path: string) {
   const clean = path === '' ? '/' : path
-  if (lang === 'en') return clean
-  return clean === '/' ? '/hi' : `/hi${clean}`
+  if (lang === 'hi') return clean
+  return clean === '/' ? '/en' : `/en${clean}`
 }
 
-/** Strip the /hi prefix to get the language-neutral path */
+/** Strip the /en prefix to get the language-neutral path */
 export function basePath(pathname: string) {
-  if (pathname === '/hi') return '/'
-  if (pathname.startsWith('/hi/')) return pathname.slice(3)
+  if (pathname === '/en') return '/'
+  if (pathname.startsWith('/en/')) return pathname.slice(3)
   return pathname
 }
 
 export function langFromPath(pathname: string): Lang {
-  return pathname === '/hi' || pathname.startsWith('/hi/') ? 'hi' : 'en'
+  return pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'hi'
 }
 
 export const ui = {
