@@ -4,7 +4,7 @@
  * so nothing unverified ever appears on the public site.
  */
 export const site = {
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.advocatevinodnirmalkar.in').replace(/\/$/, ''),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://advocatevinodnirmalkar.vercel.app').replace(/\/$/, ''),
 
   name: { en: 'Advocate Vinod Nirmalkar', hi: 'अधिवक्ता विनोद निर्मलकर' },
   shortName: { en: 'Adv. Vinod Nirmalkar', hi: 'अधि. विनोद निर्मलकर' },
