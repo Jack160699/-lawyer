@@ -1,0 +1,111 @@
+import type { Article } from '../types'
+
+const article: Article = {
+  slug: 'limitation-period-common-cases',
+  category: 'courts',
+  updated: '2026-12-19',
+  label: { en: 'Time limits for filing cases', hi: 'केस दायर करने की समय सीमा' },
+  waTopic: 'limitation / time limit',
+  keywords: ['limitation period india list', 'time limit to file civil suit', 'limitation act money recovery 3 years', 'how many years to file case', 'delay condonation section 5', 'केस करने की समय सीमा', 'लिमिटेशन एक्ट'],
+  related: ['land-property-dispute-durg-bhilai', 'cheque-bounce-notice-durg'],
+  content: {
+    en: {
+      title: 'Time limits (limitation) for common cases: how long you have to go to court',
+      metaTitle: 'Limitation Periods in India — Money Recovery, Property, Appeals, Consumer, Cheque, MACT, Criminal Complaints',
+      metaDescription: 'A quick guide to how long you have to file common cases from Durg and Bhilai: money recovery, property possession, declarations, contracts, appeals, consumer complaints, cheque bounce, accident claims and criminal complaints, plus how acknowledgments and delay condonation work.',
+      intro: 'Many good cases are lost not on merits but because they were filed too late. Knowing the deadline that applies to your situation is one of the most practical pieces of legal knowledge you can have.',
+      answer: 'Under the Limitation Act and specific laws, most money and contract claims must be filed within three years, suits for possession of immovable property based on title within 12 years from when possession becomes adverse, consumer complaints within two years, cheque bounce complaints within one month after the cause of action arises, and accident claims within six months. Appeals have short periods of 30 to 90 days. Courts can condone delay in appeals and applications for sufficient cause, but not in filing suits.',
+      sections: [
+        { h: 'Civil suits', list: [
+          'Recovery of money lent, or price of goods sold: 3 years.',
+          'Breach of contract: 3 years from the breach.',
+          'Specific performance of a contract (such as an agreement to sell): 3 years from the date fixed, or from refusal.',
+          'Declaration (for example, that a document is void): 3 years from when the right to sue first accrues.',
+          'Cancellation of an instrument (such as a sale deed obtained by fraud): 3 years from when the facts became known.',
+          'Possession of immovable property based on title: 12 years from when the defendant\'s possession becomes adverse to you.',
+          'Recovery of possession after dispossession, without title (Specific Relief Act Section 6): 6 months.',
+          'Compensation for defamation: 1 year.',
+        ] },
+        { h: 'Appeals and applications', list: [
+          'Appeal from a civil decree to the District Court: 30 days; to the High Court: 90 days.',
+          'Setting aside an ex parte decree: 30 days from the decree or knowledge of it, depending on service.',
+          'Review of a judgment: 30 days.',
+          'Execution of a decree: 12 years.',
+          'Criminal appeal against conviction: 30 days (Sessions Court) or 60 days (High Court); revision: 90 days.',
+        ] },
+        { h: 'Special laws', list: [
+          'Consumer complaint: 2 years from the cause of action.',
+          'Cheque bounce: notice within 30 days of the bank memo; complaint within one month after the 15-day payment period ends.',
+          'Motor accident claim: within 6 months of the accident under the amended Motor Vehicles Act.',
+          'SARFAESI challenge before the DRT: 45 days from the measure.',
+          'RBI Ombudsman: 1 year from the bank\'s reply.',
+        ] },
+        { h: 'Criminal complaints', p: ['For offences punishable with fine only, cognizance generally cannot be taken after six months; for up to one year\'s imprisonment, after one year; and for up to three years, after three years. There is no such bar for more serious offences. Delay can still weaken a case, so report promptly.'] },
+        { h: 'How limitation can be extended', list: [
+          'A written, signed acknowledgment of the liability before the period expires starts a fresh period.',
+          'A part payment of debt or interest, acknowledged in writing, also starts a fresh period.',
+          'Time spent prosecuting the case in good faith in a wrong court can be excluded.',
+          'Time taken to obtain certified copies is excluded for appeals.',
+          'Delay in appeals and applications can be condoned for sufficient cause; delay in filing a suit cannot.',
+        ] },
+      ],
+      faqs: [
+        { q: 'How long do I have to file a case for money lent?', a: 'Generally three years from the loan or agreed repayment date, extended by written acknowledgment or part payment.' },
+        { q: 'Can a court accept a late civil suit?', a: 'No. Delay in filing a suit cannot be condoned; only exclusions and acknowledgments can help.' },
+        { q: 'What is the limitation for a property possession suit?', a: 'Generally 12 years from when the other person\'s possession becomes adverse; 6 months for a suit based only on dispossession.' },
+        { q: 'Is there a time limit for filing an FIR?', a: 'No fixed limit for registering an FIR, but courts have time bars for taking cognizance of minor offences, and delay weakens cases.' },
+        { q: 'How long to appeal a civil judgment?', a: '30 days to the District Court and 90 days to the High Court.' },
+      ],
+    },
+    hi: {
+      title: 'आम मामलों की समय सीमा (परिसीमा): कोर्ट जाने के लिए आपके पास कितना समय है',
+      metaTitle: 'भारत में परिसीमा अवधि — रकम वसूली, संपत्ति, अपील, उपभोक्ता, चेक, MACT, आपराधिक परिवाद',
+      metaDescription: 'दुर्ग और भिलाई से आम मामले दायर करने के लिए कितना समय है, इसकी त्वरित गाइड: रकम वसूली, संपत्ति का कब्ज़ा, घोषणा, अनुबंध, अपील, उपभोक्ता शिकायत, चेक बाउंस, दुर्घटना दावे और आपराधिक परिवाद, साथ में स्वीकृति और देरी माफी कैसे काम करती है।',
+      intro: 'कई अच्छे केस गुण-दोष पर नहीं, बल्कि बहुत देर से दायर होने के कारण हारे जाते हैं। अपनी स्थिति पर लागू समय सीमा जानना सबसे व्यावहारिक कानूनी जानकारियों में से एक है।',
+      answer: 'परिसीमा अधिनियम और विशेष कानूनों में ज़्यादातर रकम और अनुबंध के दावे तीन साल में, स्वामित्व पर आधारित अचल संपत्ति के कब्ज़े के वाद कब्ज़ा विरोधी होने से 12 साल में, उपभोक्ता शिकायतें दो साल में, चेक बाउंस परिवाद वाद कारण के बाद एक महीने में, और दुर्घटना दावे छह महीने में दायर करने होते हैं। अपीलों की अवधि 30 से 90 दिन की छोटी है। पर्याप्त कारण पर कोर्ट अपीलों और आवेदनों में देरी माफ कर सकते हैं, लेकिन वाद दायर करने में नहीं।',
+      sections: [
+        { h: 'सिविल वाद', list: [
+          'दिए गए उधार या बेचे सामान की कीमत की वसूली: 3 साल।',
+          'अनुबंध का उल्लंघन: उल्लंघन से 3 साल।',
+          'अनुबंध का विशिष्ट पालन (जैसे बिक्री का अनुबंध): तय तारीख से, या इनकार से 3 साल।',
+          'घोषणा (जैसे कि कोई दस्तावेज़ शून्य है): वाद का अधिकार पहली बार मिलने से 3 साल।',
+          'लिखत का रद्दीकरण (जैसे धोखे से कराया बिक्री विलेख): तथ्य पता चलने से 3 साल।',
+          'स्वामित्व के आधार पर अचल संपत्ति का कब्ज़ा: प्रतिवादी का कब्ज़ा आपके विरुद्ध होने से 12 साल।',
+          'बिना स्वामित्व के, बेदखली के बाद कब्ज़ा वापसी (विशिष्ट अनुतोष अधिनियम धारा 6): 6 महीने।',
+          'मानहानि का मुआवज़ा: 1 साल।',
+        ] },
+        { h: 'अपील और आवेदन', list: [
+          'सिविल डिक्री से जिला न्यायालय में अपील: 30 दिन; हाईकोर्ट में: 90 दिन।',
+          'एकपक्षीय डिक्री रद्द कराना: तामील के अनुसार डिक्री या उसकी जानकारी से 30 दिन।',
+          'निर्णय का पुनर्विलोकन: 30 दिन।',
+          'डिक्री का निष्पादन: 12 साल।',
+          'दोषसिद्धि के विरुद्ध आपराधिक अपील: 30 दिन (सत्र न्यायालय) या 60 दिन (हाईकोर्ट); पुनरीक्षण: 90 दिन।',
+        ] },
+        { h: 'विशेष कानून', list: [
+          'उपभोक्ता शिकायत: वाद कारण से 2 साल।',
+          'चेक बाउंस: बैंक मेमो के 30 दिन में नोटिस; 15 दिन की भुगतान अवधि खत्म होने के बाद एक महीने में परिवाद।',
+          'मोटर दुर्घटना दावा: संशोधित मोटर वाहन अधिनियम में दुर्घटना के 6 महीने में।',
+          'DRT में SARFAESI की चुनौती: कार्रवाई से 45 दिन।',
+          'RBI लोकपाल: बैंक के जवाब से 1 साल।',
+        ] },
+        { h: 'आपराधिक परिवाद', p: ['केवल जुर्माने वाले अपराधों में आमतौर पर छह महीने बाद संज्ञान नहीं लिया जा सकता; एक साल तक के कारावास में एक साल बाद; और तीन साल तक में तीन साल बाद। ज़्यादा गंभीर अपराधों में ऐसी रोक नहीं। फिर भी देरी से मामला कमज़ोर होता है, इसलिए जल्दी रिपोर्ट करें।'] },
+        { h: 'समय सीमा कैसे बढ़ सकती है', list: [
+          'अवधि खत्म होने से पहले दायित्व की लिखित, हस्ताक्षरित स्वीकृति नई अवधि शुरू करती है।',
+          'लिखित में स्वीकार किया गया कर्ज़ या ब्याज का आंशिक भुगतान भी नई अवधि शुरू करता है।',
+          'गलत कोर्ट में सद्भाव से केस चलाने में लगा समय बाहर किया जा सकता है।',
+          'अपीलों में सत्यापित प्रतियां लेने का समय बाहर किया जाता है।',
+          'अपीलों और आवेदनों में पर्याप्त कारण पर देरी माफ हो सकती है; वाद दायर करने में देरी नहीं।',
+        ] },
+      ],
+      faqs: [
+        { q: 'दिए उधार के लिए केस दायर करने को कितना समय है?', a: 'आमतौर पर उधार या चुकाने की तय तारीख से तीन साल, लिखित स्वीकृति या आंशिक भुगतान से बढ़ता है।' },
+        { q: 'क्या कोर्ट देर से दायर सिविल वाद स्वीकार कर सकता है?', a: 'नहीं। वाद दायर करने में देरी माफ नहीं हो सकती; केवल बहिष्करण और स्वीकृतियां मदद कर सकती हैं।' },
+        { q: 'संपत्ति के कब्ज़े के वाद की समय सीमा क्या है?', a: 'आमतौर पर दूसरे व्यक्ति का कब्ज़ा विरोधी होने से 12 साल; केवल बेदखली पर आधारित वाद के लिए 6 महीने।' },
+        { q: 'क्या FIR दर्ज कराने की कोई समय सीमा है?', a: 'FIR दर्ज कराने की कोई तय सीमा नहीं, लेकिन छोटे अपराधों के संज्ञान के लिए कोर्ट में समय की रोक है, और देरी से मामले कमज़ोर होते हैं।' },
+        { q: 'सिविल निर्णय की अपील के लिए कितना समय?', a: 'जिला न्यायालय में 30 दिन और हाईकोर्ट में 90 दिन।' },
+      ],
+    },
+  },
+}
+
+export default article
