@@ -17,18 +17,20 @@ function LangToggle({ lang, base }: { lang: Lang; base: string }) {
   const [active, setActive] = useState<Lang>(lang)
   const [nudge, setNudge] = useState(false)
 
-  // Every page load (refresh included) on a Hindi page: about 1s after the disclaimer is accepted, the
-  // toggle glows, the white thumb peeks towards EN and a bubble explains it, for ~5.5s. Plays once per
-  // load; skipped when the visitor has just switched language with this toggle.
+  // Every page load (refresh included), in both languages: about 0.8s after the disclaimer is accepted the
+  // toggle demonstrates itself for ~6s. The white thumb slides across to the other language and back three
+  // times, the labels swap colour as it passes, a teal ring pulses and a bubble says what to tap.
+  // Plays once per load; skipped when the visitor has just switched language with this toggle
+  // (then the thumb instead slides in from the old side, see .lang-arrived in globals.css).
   useEffect(() => {
-    if (lang !== 'hi' || cameFromLanguageSwitch() || nudgePlayed) return
+    if (cameFromLanguageSwitch() || nudgePlayed) return
     let show: ReturnType<typeof setTimeout> | undefined
     let hide: ReturnType<typeof setTimeout> | undefined
     const start = () => {
-      show = setTimeout(() => setNudge(true), 1000)
+      show = setTimeout(() => setNudge(true), 800)
       hide = setTimeout(() => {
         setNudge(false)
-      }, 6500)
+      }, 7200)
       nudgePlayed = true
     }
     if (disclaimerAccepted()) start()
@@ -57,15 +59,16 @@ function LangToggle({ lang, base }: { lang: Lang; base: string }) {
       <div
         role="group"
         aria-label="भाषा / Language"
+        style={{ ['--to' as string]: lang === 'hi' ? '100%' : '-100%' }}
         className={`relative grid h-8 grid-cols-2 rounded-full border border-white/20 bg-white/[0.06] p-[3px] text-[0.78rem] font-semibold leading-none ${
-          nudge ? 'lang-attn' : ''
+          nudge && active === lang ? 'lang-attn lang-demo' : ''
         }`}
       >
         <span
           aria-hidden="true"
-          className={`absolute bottom-[3px] left-[3px] top-[3px] w-[calc(50%-3px)] rounded-full bg-white shadow-[0_1px_6px_rgba(0,0,0,0.25)] transition-transform duration-200 ease-out ${
+          className={`lang-thumb absolute bottom-[3px] left-[3px] top-[3px] w-[calc(50%-3px)] rounded-full bg-white shadow-[0_1px_6px_rgba(0,0,0,0.25)] transition-transform duration-300 ease-out ${
             active === 'en' ? 'translate-x-full' : 'translate-x-0'
-          } ${nudge && active === 'hi' ? 'thumb-peek' : ''}`}
+          }`}
         />
         <a
           href={localePath('hi', base)}
@@ -78,7 +81,7 @@ function LangToggle({ lang, base }: { lang: Lang; base: string }) {
           }}
           className={`relative z-10 flex w-9 items-center justify-center rounded-full pt-px no-underline transition-colors ${
             active === 'hi' ? 'text-night' : 'text-white/75'
-          }`}
+          } ${lang === 'hi' ? 'lang-current' : 'lang-target'}`}
         >
           हिं
         </a>
@@ -93,7 +96,7 @@ function LangToggle({ lang, base }: { lang: Lang; base: string }) {
           }}
           className={`relative z-10 flex w-9 items-center justify-center rounded-full no-underline transition-colors ${
             active === 'en' ? 'text-night' : 'text-white/75'
-          }`}
+          } ${lang === 'en' ? 'lang-current' : 'lang-target'}`}
         >
           EN
         </a>
@@ -102,12 +105,21 @@ function LangToggle({ lang, base }: { lang: Lang; base: string }) {
       {nudge && (
         <button
           type="button"
-          onClick={() => go('en')}
-          className="lang-bubble absolute right-0 top-[calc(100%+10px)] z-50 w-max max-w-[15rem] rounded-xl bg-white px-3.5 py-2.5 text-left text-[0.88rem] leading-snug text-night shadow-[0_12px_30px_-8px_rgba(0,0,0,0.45)]"
+          onClick={() => go(lang === 'hi' ? 'en' : 'hi')}
+          className="lang-bubble absolute right-0 top-[calc(100%+12px)] z-50 w-max max-w-[15.5rem] rounded-xl bg-white px-3.5 py-2.5 text-left text-[0.88rem] leading-snug text-night shadow-[0_14px_34px_-8px_rgba(0,0,0,0.5)]"
         >
-          <span aria-hidden="true" className="absolute -top-1.5 right-4 h-3 w-3 rotate-45 bg-white" />
-          <span lang="en" className="relative block font-semibold">Prefer English? Tap EN</span>
-          <span className="relative mt-0.5 block text-slate">पूरी वेबसाइट अंग्रेज़ी में पढ़ें</span>
+          <span aria-hidden="true" className={`lang-bubble-arrow absolute -top-1.5 h-3 w-3 rotate-45 bg-white ${lang === 'hi' ? 'right-[15px]' : 'right-[51px]'}`} />
+          {lang === 'hi' ? (
+            <>
+              <span lang="en" className="relative block font-semibold">Prefer English? Tap EN</span>
+              <span className="relative mt-0.5 block text-slate">पूरी वेबसाइट अंग्रेज़ी में पढ़ें</span>
+            </>
+          ) : (
+            <>
+              <span lang="hi" className="relative block font-semibold">हिंदी में पढ़ें? हिं दबाएं</span>
+              <span className="relative mt-0.5 block text-slate">Read the full website in Hindi</span>
+            </>
+          )}
         </button>
       )}
     </div>

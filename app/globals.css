@@ -127,33 +127,79 @@
 
 /* Language toggle: first-visit nudge towards English */
 @keyframes lang-ring {
-  0% { box-shadow: 0 0 0 0 rgba(142, 224, 210, 0.7); }
-  70% { box-shadow: 0 0 0 10px rgba(142, 224, 210, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(142, 224, 210, 0.75); }
+  70% { box-shadow: 0 0 0 11px rgba(142, 224, 210, 0); }
   100% { box-shadow: 0 0 0 0 rgba(142, 224, 210, 0); }
 }
 .lang-attn {
-  animation: lang-ring 1.4s var(--ease-std) 4;
-  border-color: rgba(142, 224, 210, 0.9);
+  animation: lang-ring 1.5s var(--ease-std) infinite;
+  border-color: rgba(142, 224, 210, 0.95);
 }
-@keyframes thumb-peek {
-  0%, 100% { transform: translateX(0); }
-  18% { transform: translateX(62%); }
-  30% { transform: translateX(48%); }
-  46% { transform: translateX(0); }
+
+/* Language toggle demonstrates itself: the thumb travels to the other language, rests, comes back.
+   2s per cycle, 3 cycles. --to is +100% on Hindi pages (towards EN) and -100% on English pages. */
+@keyframes thumb-demo {
+  0%, 10% { transform: translateX(0); }
+  26%, 56% { transform: translateX(var(--to)); }
+  72%, 100% { transform: translateX(0); }
 }
-.thumb-peek {
-  animation: thumb-peek 1.6s var(--ease-out) 0.3s 3;
+@keyframes label-to-dark {
+  0%, 12% { color: rgba(255, 255, 255, 0.75); }
+  24%, 56% { color: var(--color-night); }
+  70%, 100% { color: rgba(255, 255, 255, 0.75); }
 }
+@keyframes label-to-light {
+  0%, 12% { color: var(--color-night); }
+  24%, 56% { color: rgba(255, 255, 255, 0.75); }
+  70%, 100% { color: var(--color-night); }
+}
+.lang-demo .lang-thumb {
+  animation: thumb-demo 2s var(--ease-std) 0.15s 3;
+}
+.lang-demo .lang-target {
+  animation: label-to-dark 2s var(--ease-std) 0.15s 3;
+}
+.lang-demo .lang-current {
+  animation: label-to-light 2s var(--ease-std) 0.15s 3;
+}
+
+/* Arriving from the other language: the thumb slides in from where it was, so the switch feels like
+   one continuous motion across the reload. The class is set in <head> before the first paint. */
+@keyframes thumb-arrive {
+  from { transform: translateX(var(--from)); }
+  to { transform: translateX(0); }
+}
+@keyframes label-arrive {
+  from { color: rgba(255, 255, 255, 0.75); }
+  to { color: var(--color-night); }
+}
+html:lang(hi) { --from: 100%; }
+html:lang(en) { --from: -100%; }
+.lang-arrived .lang-thumb {
+  animation: thumb-arrive 760ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+}
+@keyframes label-leave {
+  from { color: var(--color-night); }
+  to { color: rgba(255, 255, 255, 0.75); }
+}
+.lang-arrived .lang-current {
+  animation: label-arrive 380ms var(--ease-std) 420ms both;
+}
+.lang-arrived .lang-target {
+  animation: label-leave 320ms var(--ease-std) 260ms both;
+}
+
 @keyframes bubble-in {
-  0% { opacity: 0; transform: translateY(-6px) scale(0.96); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+  0% { opacity: 0; transform: translateY(-8px) scale(0.94); }
+  100% { opacity: 1; transform: none; }
 }
 @keyframes bubble-bob {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(3px); }
+  50% { transform: translateY(4px); }
 }
 .lang-bubble {
-  animation: bubble-in 0.28s ease-out both, bubble-bob 1.6s ease-in-out 0.4s 3;
+  transform-origin: 85% 0;
+  animation: bubble-in 360ms var(--ease-enter) both, bubble-bob 1.4s ease-in-out 0.5s infinite;
 }
 
 /* Same line box in both languages so the banner lays out identically in Hindi and English */
