@@ -4,17 +4,22 @@ import a_after_charge_sheet_what_happens from './content/after-charge-sheet-what
 import a_assault_maarpeet_case from './content/assault-maarpeet-case'
 import a_bail_conditions_cancellation from './content/bail-conditions-cancellation'
 import a_bail_surety_jamanatdar from './content/bail-surety-jamanatdar'
+import a_bailable_non_bailable_offence from './content/bailable-non-bailable-offence'
 import a_cheating_fraud_case_bns_318 from './content/cheating-fraud-case-bns-318'
 import a_choose_criminal_lawyer_durg_bhilai from './content/choose-criminal-lawyer-durg-bhilai'
+import a_cognizable_non_cognizable_ncr from './content/cognizable-non-cognizable-ncr'
+import a_complaint_against_police from './content/complaint-against-police'
 import a_compromise_rajinama_criminal_case from './content/compromise-rajinama-criminal-case'
 import a_consumer_forum_durg_complaint from './content/consumer-forum-durg-complaint'
 import a_court_marriage_durg_chhattisgarh from './content/court-marriage-durg-chhattisgarh'
+import a_criminal_appeal_revision from './content/criminal-appeal-revision'
 import a_criminal_intimidation_threat_complaint from './content/criminal-intimidation-threat-complaint'
 import a_criminal_trial_stages_durg from './content/criminal-trial-stages-durg'
 import a_defamation_case_social_media from './content/defamation-case-social-media'
 import a_default_bail_60_90_days from './content/default-bail-60-90-days'
 import a_durg_court_case_status_online from './content/durg-court-case-status-online'
 import a_how_to_file_fir_durg_bhilai from './content/how-to-file-fir-durg-bhilai'
+import a_ipc_to_bns_sections from './content/ipc-to-bns-sections'
 import a_juvenile_justice_board_durg from './content/juvenile-justice-board-durg'
 import a_lok_adalat_durg from './content/lok-adalat-durg'
 import a_maintenance_case_family_court_durg from './content/maintenance-case-family-court-durg'
@@ -22,17 +27,22 @@ import a_mobile_phone_lost_stolen_complaint from './content/mobile-phone-lost-st
 import a_mutual_consent_divorce_family_court_durg from './content/mutual-consent-divorce-family-court-durg'
 import a_ndps_drug_case_bail from './content/ndps-drug-case-bail'
 import a_notary_affidavit_durg_bhilai from './content/notary-affidavit-durg-bhilai'
+import a_passport_pending_criminal_case from './content/passport-pending-criminal-case'
 import a_police_custody_judicial_custody from './content/police-custody-judicial-custody'
 import a_police_not_registering_fir from './content/police-not-registering-fir'
+import a_private_complaint_magistrate from './content/private-complaint-magistrate'
 import a_property_buying_legal_check_bhilai from './content/property-buying-legal-check-bhilai'
+import a_public_nuisance_complaint from './content/public-nuisance-complaint'
 import a_quash_fir_high_court_bilaspur from './content/quash-fir-high-court-bilaspur'
 import a_rights_of_arrested_person from './content/rights-of-arrested-person'
 import a_road_accident_case_hit_and_run from './content/road-accident-case-hit-and-run'
+import a_sc_st_atrocities_act_procedure from './content/sc-st-atrocities-act-procedure'
 import a_seized_vehicle_release_superdari from './content/seized-vehicle-release-superdari'
 import a_succession_legal_heir_certificate_durg from './content/succession-legal-heir-certificate-durg'
+import a_witness_summons_court from './content/witness-summons-court'
 
 export const categoryOrder: ArticleCategory[] = ['criminal', 'cyber', 'family', 'property', 'money', 'civil', 'courts']
-const all: Article[] = [a_after_charge_sheet_what_happens, a_assault_maarpeet_case, a_bail_conditions_cancellation, a_bail_surety_jamanatdar, a_cheating_fraud_case_bns_318, a_choose_criminal_lawyer_durg_bhilai, a_compromise_rajinama_criminal_case, a_consumer_forum_durg_complaint, a_court_marriage_durg_chhattisgarh, a_criminal_intimidation_threat_complaint, a_criminal_trial_stages_durg, a_defamation_case_social_media, a_default_bail_60_90_days, a_durg_court_case_status_online, a_how_to_file_fir_durg_bhilai, a_juvenile_justice_board_durg, a_lok_adalat_durg, a_maintenance_case_family_court_durg, a_mobile_phone_lost_stolen_complaint, a_mutual_consent_divorce_family_court_durg, a_ndps_drug_case_bail, a_notary_affidavit_durg_bhilai, a_police_custody_judicial_custody, a_police_not_registering_fir, a_property_buying_legal_check_bhilai, a_quash_fir_high_court_bilaspur, a_rights_of_arrested_person, a_road_accident_case_hit_and_run, a_seized_vehicle_release_superdari, a_succession_legal_heir_certificate_durg]
+const all: Article[] = [a_after_charge_sheet_what_happens, a_assault_maarpeet_case, a_bail_conditions_cancellation, a_bail_surety_jamanatdar, a_bailable_non_bailable_offence, a_cheating_fraud_case_bns_318, a_choose_criminal_lawyer_durg_bhilai, a_cognizable_non_cognizable_ncr, a_complaint_against_police, a_compromise_rajinama_criminal_case, a_consumer_forum_durg_complaint, a_court_marriage_durg_chhattisgarh, a_criminal_appeal_revision, a_criminal_intimidation_threat_complaint, a_criminal_trial_stages_durg, a_defamation_case_social_media, a_default_bail_60_90_days, a_durg_court_case_status_online, a_how_to_file_fir_durg_bhilai, a_ipc_to_bns_sections, a_juvenile_justice_board_durg, a_lok_adalat_durg, a_maintenance_case_family_court_durg, a_mobile_phone_lost_stolen_complaint, a_mutual_consent_divorce_family_court_durg, a_ndps_drug_case_bail, a_notary_affidavit_durg_bhilai, a_passport_pending_criminal_case, a_police_custody_judicial_custody, a_police_not_registering_fir, a_private_complaint_magistrate, a_property_buying_legal_check_bhilai, a_public_nuisance_complaint, a_quash_fir_high_court_bilaspur, a_rights_of_arrested_person, a_road_accident_case_hit_and_run, a_sc_st_atrocities_act_procedure, a_seized_vehicle_release_superdari, a_succession_legal_heir_certificate_durg, a_witness_summons_court]
 export const articles: Article[] = [...all].sort((a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category))
 
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug)
