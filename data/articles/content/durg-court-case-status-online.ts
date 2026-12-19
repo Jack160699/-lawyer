@@ -2,6 +2,7 @@ import type { Article } from '../types'
 
 const article: Article = {
   slug: 'durg-court-case-status-online',
+  category: 'courts',
   updated: '2026-12-19',
   label: { en: 'Court case status', hi: 'कोर्ट केस स्टेटस' },
   waTopic: 'court case status',

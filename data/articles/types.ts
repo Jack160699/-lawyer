@@ -9,8 +9,12 @@ export type ArticleSection = {
   ordered?: boolean
 }
 
+export type ArticleCategory = 'criminal' | 'cyber' | 'money' | 'property' | 'family' | 'civil' | 'courts'
+
 export type ArticleContent = {
   title: string
+  /** Two warm, plain sentences speaking to the reader's situation (shown as the lead) */
+  intro?: string
   metaTitle: string
   metaDescription: string
   /** Direct 2–3 line answer: featured snippet and AI extraction target */
@@ -21,6 +25,7 @@ export type ArticleContent = {
 
 export type Article = {
   slug: string
+  category: ArticleCategory
   updated: string
   /** Card and breadcrumb label */
   label: L

@@ -1,7 +1,18 @@
 import Link from 'next/link'
 import { localePath, ui } from '@/lib/i18n'
 import type { Lang } from '@/lib/site'
-import { articles } from '@/data/articles'
+import { articles, categoryOrder } from '@/data/articles'
+import type { ArticleCategory } from '@/data/articles/types'
+
+const CAT: Record<ArticleCategory, { en: string; hi: string }> = {
+  criminal: { en: 'Police, FIR and criminal cases', hi: 'पुलिस, FIR और आपराधिक मामले' },
+  cyber: { en: 'Cyber fraud and online harassment', hi: 'साइबर फ्रॉड और ऑनलाइन उत्पीड़न' },
+  family: { en: 'Marriage, divorce and family', hi: 'विवाह, तलाक और परिवार' },
+  property: { en: 'Land, house and inheritance', hi: 'जमीन, मकान और विरासत' },
+  money: { en: 'Money, banks and loans', hi: 'पैसा, बैंक और लोन' },
+  civil: { en: 'Consumer, documents and everyday law', hi: 'उपभोक्ता, दस्तावेज़ और रोज़मर्रा का कानून' },
+  courts: { en: 'Courts and procedure', hi: 'न्यायालय और प्रक्रिया' },
+}
 import { abs, breadcrumbSchema, graph } from '@/lib/seo'
 import { Breadcrumbs } from '../Breadcrumbs'
 import { JsonLd } from '../JsonLd'
@@ -31,17 +42,26 @@ export function ArticlesIndex({ lang }: { lang: Lang }) {
           ? 'Answers to what people in Durg, Bhilai and nearby areas most often search for: court case status, court marriage, divorce, Lok Adalat, certificates, consumer complaints and more.'
           : 'दुर्ग, भिलाई और आसपास के लोग सबसे ज़्यादा जो खोजते हैं, उनके जवाब: कोर्ट केस स्टेटस, कोर्ट मैरिज, तलाक, लोक अदालत, प्रमाण पत्र, उपभोक्ता शिकायत और बहुत कुछ।'}
       </p>
-      <ul className="mt-8 grid gap-4 md:grid-cols-2">
-        {articles.map((a) => (
-          <li key={a.slug}>
-            <Link href={localePath(lang, `/articles/${a.slug}`)} className="lift press group block h-full rounded-lg border border-line bg-white p-5 no-underline">
-              <p className="text-sm font-medium text-calm">{a.label[lang]}</p>
-              <h2 className="mt-1.5 text-lg font-semibold leading-snug text-ink group-hover:text-navy">{a.content[lang].title}</h2>
-              <p className="mt-2 line-clamp-3 text-[0.95rem] text-slate">{a.content[lang].answer}</p>
-            </Link>
-          </li>
+      <nav aria-label={lang === 'en' ? 'Topics' : 'विषय'} className="mt-6 flex flex-wrap gap-2">
+        {categoryOrder.filter((c) => articles.some((a) => a.category === c)).map((c) => (
+          <a key={c} href={`#${c}`} className="press rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-medium text-navy no-underline hover:border-navy">{CAT[c][lang]}</a>
         ))}
-      </ul>
+      </nav>
+      {categoryOrder.filter((c) => articles.some((a) => a.category === c)).map((c) => (
+        <section key={c} id={c} aria-labelledby={`${c}-h`} className="mt-12 scroll-mt-6">
+          <h2 id={`${c}-h`} className="h-section">{CAT[c][lang]}</h2>
+          <ul className="mt-5 grid gap-4 md:grid-cols-2">
+            {articles.filter((a) => a.category === c).map((a) => (
+              <li key={a.slug}>
+                <Link href={localePath(lang, `/articles/${a.slug}`)} className="lift press group block h-full rounded-lg border border-line bg-white p-5 no-underline">
+                  <h3 className="text-lg font-semibold leading-snug text-ink group-hover:text-navy">{a.content[lang].title}</h3>
+                  <p className="mt-2 line-clamp-2 text-[0.95rem] text-slate">{a.content[lang].answer}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   )
 }

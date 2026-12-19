@@ -2,6 +2,7 @@ import type { Article } from '../types'
 
 const article: Article = {
   slug: 'consumer-forum-durg-complaint',
+  category: 'civil',
   updated: '2026-12-19',
   label: { en: 'Consumer complaint', hi: 'उपभोक्ता शिकायत' },
   waTopic: 'consumer complaint',

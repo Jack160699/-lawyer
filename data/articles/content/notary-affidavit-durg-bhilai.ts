@@ -2,6 +2,7 @@ import type { Article } from '../types'
 
 const article: Article = {
   slug: 'notary-affidavit-durg-bhilai',
+  category: 'civil',
   updated: '2026-12-19',
   label: { en: 'Notary and affidavits', hi: 'नोटरी और शपथ पत्र' },
   waTopic: 'notary / affidavit',

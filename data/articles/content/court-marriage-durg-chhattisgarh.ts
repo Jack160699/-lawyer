@@ -2,6 +2,7 @@ import type { Article } from '../types'
 
 const article: Article = {
   slug: 'court-marriage-durg-chhattisgarh',
+  category: 'family',
   updated: '2026-12-19',
   label: { en: 'Court marriage', hi: 'कोर्ट मैरिज' },
   waTopic: 'court marriage',

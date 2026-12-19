@@ -2,6 +2,7 @@ import type { Article } from '../types'
 
 const article: Article = {
   slug: 'mutual-consent-divorce-family-court-durg',
+  category: 'family',
   updated: '2026-12-19',
   label: { en: 'Divorce by mutual consent', hi: 'आपसी सहमति से तलाक' },
   waTopic: 'divorce / talaq',

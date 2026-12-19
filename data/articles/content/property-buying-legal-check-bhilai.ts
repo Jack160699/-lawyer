@@ -2,6 +2,7 @@ import type { Article } from '../types'
 
 const article: Article = {
   slug: 'property-buying-legal-check-bhilai',
+  category: 'property',
   updated: '2026-12-19',
   label: { en: 'Before buying property', hi: 'संपत्ति खरीदने से पहले' },
   waTopic: 'property / plot kharidne se pehle jaanch',

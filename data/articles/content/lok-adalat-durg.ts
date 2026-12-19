@@ -2,6 +2,7 @@ import type { Article } from '../types'
 
 const article: Article = {
   slug: 'lok-adalat-durg',
+  category: 'courts',
   updated: '2026-12-19',
   label: { en: 'Lok Adalat in Durg', hi: 'दुर्ग में लोक अदालत' },
   waTopic: 'lok adalat',

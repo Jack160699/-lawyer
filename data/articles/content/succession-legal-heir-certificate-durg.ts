@@ -2,6 +2,7 @@ import type { Article } from '../types'
 
 const article: Article = {
   slug: 'succession-legal-heir-certificate-durg',
+  category: 'property',
   updated: '2026-12-19',
   label: { en: 'Succession and legal heir certificate', hi: 'उत्तराधिकार और वारिस प्रमाण पत्र' },
   waTopic: 'succession certificate / varisan',

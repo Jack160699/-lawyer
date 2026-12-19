@@ -30,7 +30,7 @@ export function ArticlePage({ a, lang }: { a: Article; lang: Lang }) {
     { name: a.label[lang], href: localePath(lang, path) },
   ]
   const ids = c.sections.map((_, i) => `s${i + 1}`)
-  const others = articles.filter((x) => x.slug !== a.slug).slice(0, 4)
+  const others = [...articles.filter((x) => x.slug !== a.slug && x.category === a.category), ...articles.filter((x) => x.category !== a.category)].slice(0, 5)
   const words = [c.answer, ...c.sections.flatMap((s) => [s.h, ...(s.p ?? []), ...(s.list ?? [])]), ...c.faqs.flatMap((f) => [f.q, f.a])].join(' ').split(/\s+/).length
 
   return (
@@ -75,6 +75,8 @@ export function ArticlePage({ a, lang }: { a: Article; lang: Lang }) {
               <span>{l.updated}: <time dateTime={a.updated}>{fmt(a.updated, lang)}</time></span>
             </p>
           </header>
+
+          {c.intro && <p className="prose-col mt-5 text-[1.12rem] leading-relaxed text-ink">{c.intro}</p>}
 
           <section id="short-answer" aria-label={t.shortAnswer} className="prose-col mt-6 border-l-4 border-calm-rule bg-white py-4 pl-5 pr-4 shadow-[0_1px_0_var(--color-line)]">
             <h2 className="text-sm font-semibold text-calm">{t.shortAnswer}</h2>

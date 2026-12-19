@@ -2,6 +2,7 @@ import type { Article } from '../types'
 
 const article: Article = {
   slug: 'choose-criminal-lawyer-durg-bhilai',
+  category: 'criminal',
   updated: '2026-12-19',
   label: { en: 'Choosing a lawyer', hi: 'वकील कैसे चुनें' },
   waTopic: 'criminal case',
