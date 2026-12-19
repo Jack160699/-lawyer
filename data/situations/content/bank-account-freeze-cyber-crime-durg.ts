@@ -5,6 +5,7 @@ const situation: Situation = {
   ...metaBySlug['bank-account-freeze-cyber-crime-durg'],
   updated: '2026-12-19',
   keywords: [
+    'Supela Bhilai police station case', 'Bhilai lawyer District Court Durg',
     'bank account freeze Durg', 'bank account unfreeze kaise kare', 'बैंक अकाउंट फ्रीज', 'cyber cell lien removal',
     'account debit freeze Bhilai', 'NCRP complaint account freeze', 'BNSS 106 freeze', 'CrPC 102 bank freeze', '1930 complaint account hold',
   ],
@@ -62,6 +63,7 @@ const situation: Situation = {
         { q: 'Will I be arrested because money came into my account?', a: 'Receiving disputed money does not by itself make you an accused. Problems arise when you ignore notices or cannot explain the transaction. Respond through an advocate and keep your documents ready.' },
         { q: 'How long does it take to unfreeze a bank account?', a: 'If the officer is satisfied with your documents, it can be a few weeks. If a court application or High Court petition is needed, it can take longer. Starting early with complete papers saves the most time.' },
         { q: 'Can I withdraw my salary or business money from a frozen account?', a: 'Not until the bank receives a release instruction. You can ask the officer or the court for release of the amount beyond the disputed sum, especially salary or business working capital.' },
+        { q: 'I live in Bhilai and my account is with a Bhilai branch. Where do I start?', a: 'Start with your home branch in Bhilai or Durg to get the freeze details in writing. If the complaint is registered with the Durg district cyber cell or a Bhilai police station, the representation goes to that officer and any court application is made at the District Court, Durg.' },
       ],
     },
     hi: {
@@ -117,6 +119,7 @@ const situation: Situation = {
         { q: 'मेरे खाते में पैसा आया, क्या मुझे गिरफ्तार किया जाएगा?', a: 'केवल विवादित पैसा आने से आप आरोपी नहीं बन जाते। दिक्कत तब होती है जब आप नोटिस अनदेखा करते हैं या लेनदेन समझा नहीं पाते। वकील के माध्यम से जवाब दें और दस्तावेज़ तैयार रखें।' },
         { q: 'बैंक अकाउंट अनफ्रीज होने में कितना समय लगता है?', a: 'अधिकारी आपके दस्तावेज़ों से संतुष्ट हों तो कुछ सप्ताह। कोर्ट अर्जी या हाईकोर्ट याचिका की ज़रूरत पड़े तो ज़्यादा समय लग सकता है। जल्दी और पूरे कागज़ों के साथ शुरुआत करने से सबसे ज़्यादा समय बचता है।' },
         { q: 'क्या फ्रीज अकाउंट से सैलरी या बिज़नेस का पैसा निकाल सकते हैं?', a: 'जब तक बैंक को रिलीज़ का निर्देश न मिले, नहीं। आप अधिकारी या कोर्ट से विवादित रकम से ऊपर की राशि — खासकर सैलरी या बिज़नेस की कार्यशील पूंजी — रिलीज़ करने का अनुरोध कर सकते हैं।' },
+        { q: 'मैं भिलाई में रहता हूं और खाता भिलाई की शाखा में है, शुरुआत कहां से करूं?', a: 'पहले भिलाई या दुर्ग की अपनी होम ब्रांच से फ्रीज की जानकारी लिखित में लें। शिकायत दुर्ग जिले के साइबर सेल या भिलाई के किसी थाने में दर्ज है, तो आवेदन उसी अधिकारी को जाता है और कोई भी कोर्ट अर्जी जिला न्यायालय, दुर्ग में लगती है।' },
       ],
     },
   },

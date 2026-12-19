@@ -5,6 +5,7 @@ const situation: Situation = {
   ...metaBySlug['bail-after-fir-durg'],
   updated: '2026-12-19',
   keywords: [
+    'Supela Bhilai police station case', 'Bhilai lawyer District Court Durg',
     'bail after arrest Durg', 'FIR ke baad kya kare', 'giraftari ke baad jamanat', 'गिरफ्तारी के बाद जमानत',
     'bail lawyer Bhilai', 'CJM court Durg bail', 'BNSS 480 bail', 'remand Durg', 'Central Jail Durg bail',
   ],
@@ -65,6 +66,7 @@ const situation: Situation = {
         { q: 'Do we have to pay the bail amount in cash?', a: 'Generally no. Bail is usually a bond — a written promise to pay the fixed amount if the conditions are broken. Cash security is required only if the court specifically orders it.' },
         { q: 'Police are holding him but say he is "not arrested". Is that allowed?', a: 'No. Detention beyond questioning must be recorded as an arrest with an arrest memo, and production within 24 hours is compulsory. Illegal detention can be challenged, including by a habeas corpus petition before the High Court.' },
         { q: 'Can bail be granted in serious offences?', a: 'Bail in serious offences is at the court\'s discretion and depends on the facts, the evidence, the person\'s record and the risk of tampering. Default bail is also available if investigation is not completed in time.' },
+        { q: 'The arrest was made by a Bhilai police station. Which court will hear bail?', a: 'A person arrested by Bhilai area police stations such as Supela, Bhilai Nagar, Chhawni, Jamul, Kumhari or in the Risali area is produced before the Magistrate courts at the District Court, Durg, where the first bail application is usually made.' },
       ],
     },
     hi: {
@@ -123,6 +125,7 @@ const situation: Situation = {
         { q: 'क्या जमानत की राशि नकद जमा करनी होती है?', a: 'सामान्यतः नहीं। जमानत आमतौर पर एक बॉन्ड होता है — शर्तें टूटने पर तय राशि चुकाने का लिखित वचन। नकद जमा तभी करनी होती है जब कोर्ट विशेष रूप से आदेश दे।' },
         { q: 'पुलिस उसे रखे हुए है पर कहती है "गिरफ्तार नहीं किया"। क्या यह सही है?', a: 'नहीं। पूछताछ से आगे रोकना गिरफ्तारी के रूप में अरेस्ट मेमो के साथ दर्ज होना चाहिए और 24 घंटे में पेशी अनिवार्य है। अवैध हिरासत को चुनौती दी जा सकती है, हाईकोर्ट में बंदी प्रत्यक्षीकरण (हेबियस कॉर्पस) याचिका द्वारा भी।' },
         { q: 'क्या गंभीर अपराधों में जमानत मिल सकती है?', a: 'गंभीर अपराधों में जमानत कोर्ट के विवेक पर है और तथ्य, सबूत, व्यक्ति के रिकॉर्ड और छेड़छाड़ के खतरे पर निर्भर करती है। समय पर जांच पूरी न हो तो डिफ़ॉल्ट जमानत भी मिलती है।' },
+        { q: 'गिरफ्तारी भिलाई के थाने ने की है, जमानत किस कोर्ट में लगेगी?', a: 'सुपेला, भिलाई नगर, छावनी, जामुल, कुम्हारी या रिसाली क्षेत्र के थानों द्वारा गिरफ्तार व्यक्ति को जिला न्यायालय, दुर्ग के मजिस्ट्रेट कोर्ट में पेश किया जाता है, जहां आमतौर पर पहली जमानत अर्जी लगती है।' },
       ],
     },
   },

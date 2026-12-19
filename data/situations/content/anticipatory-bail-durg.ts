@@ -5,6 +5,7 @@ const situation: Situation = {
   ...metaBySlug['anticipatory-bail-durg'],
   updated: '2026-12-19',
   keywords: [
+    'Supela Bhilai police station case', 'Bhilai lawyer District Court Durg',
     'anticipatory bail Durg', 'agrim jamanat Durg', 'अग्रिम जमानत दुर्ग', 'BNSS 482', 'CrPC 438',
     'anticipatory bail Bhilai', 'Sessions Court Durg bail', 'bail lawyer Durg', 'giraftari se pahle jamanat',
   ],
@@ -61,6 +62,7 @@ const situation: Situation = {
         { q: 'Is anticipatory bail available in a 498A / dowry case?', a: 'Yes. Cruelty under BNS Section 85 (old IPC 498A) is non-bailable, and family members named in such FIRs regularly apply for anticipatory bail in Sessions Court Durg. Courts also often refer such matters for mediation.' },
         { q: 'For how long is anticipatory bail valid?', a: 'Following the Supreme Court\'s 2020 Constitution Bench decision in Sushila Aggarwal, protection normally continues till the end of the trial unless the court limits it for specific reasons. You must follow every condition, or it can be cancelled.' },
         { q: 'Sessions Court Durg rejected my application. What next?', a: 'You can file a fresh anticipatory bail application in the Chhattisgarh High Court at Bilaspur. Keep the certified copy of the Sessions Court order — it will be needed.' },
+        { q: 'The FIR is at a Bhilai police station. Where is anticipatory bail filed?', a: 'For cases registered at Bhilai area police stations such as Supela, Bhilai Nagar, Chhawni, Jamul or Kumhari, anticipatory bail is generally filed in the Sessions Court at the District Court, Durg, and on rejection in the Chhattisgarh High Court, Bilaspur.' },
       ],
     },
     hi: {
@@ -115,6 +117,7 @@ const situation: Situation = {
         { q: 'क्या 498A / दहेज केस में अग्रिम जमानत मिलती है?', a: 'हां। BNS धारा 85 (पुरानी IPC 498A) के तहत क्रूरता गैर-जमानती है, और ऐसी FIR में नामजद परिवार के सदस्य सत्र न्यायालय दुर्ग में नियमित रूप से अग्रिम जमानत की अर्जी लगाते हैं। कोर्ट अक्सर ऐसे मामलों को मध्यस्थता के लिए भी भेजता है।' },
         { q: 'अग्रिम जमानत कितने समय तक मान्य रहती है?', a: 'सुप्रीम कोर्ट की 2020 की संविधान पीठ (सुशीला अग्रवाल मामला) के अनुसार सामान्यतः सुरक्षा ट्रायल खत्म होने तक रहती है, जब तक कोर्ट विशेष कारणों से इसे सीमित न करे। हर शर्त का पालन ज़रूरी है, वरना जमानत रद्द हो सकती है।' },
         { q: 'सत्र न्यायालय दुर्ग ने अर्जी खारिज कर दी, अब क्या?', a: 'आप छत्तीसगढ़ हाईकोर्ट, बिलासपुर में अग्रिम जमानत की नई अर्जी लगा सकते हैं। सत्र न्यायालय के आदेश की सत्यापित प्रति संभालकर रखें — वह लगेगी।' },
+        { q: 'FIR भिलाई के थाने में है, अग्रिम जमानत कहां लगेगी?', a: 'सुपेला, भिलाई नगर, छावनी, जामुल या कुम्हारी जैसे भिलाई क्षेत्र के थानों में दर्ज मामलों में अग्रिम जमानत आमतौर पर जिला न्यायालय, दुर्ग के सत्र न्यायालय में लगती है, और खारिज होने पर छत्तीसगढ़ हाईकोर्ट, बिलासपुर में।' },
       ],
     },
   },

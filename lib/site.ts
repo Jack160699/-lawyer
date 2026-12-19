@@ -18,6 +18,10 @@ export const site = {
   enrolment: '', // e.g. 'CG/1234/2015' (State Bar Council of Chhattisgarh)
   qualifications: { en: '', hi: '' }, // e.g. { en: 'B.A., LL.B.', hi: 'बी.ए., एलएल.बी.' }
   email: '',
+  barCouncil: { en: 'State Bar Council of Chhattisgarh', hi: 'छत्तीसगढ़ राज्य अधिवक्ता परिषद' },
+  // Public profile URLs (Google Business Profile, legal directories, bar listing). Added to structured
+  // data as sameAs so Google connects them to this website. Only add verified, live profiles.
+  profiles: [] as string[],
   // Optional portrait shown on the homepage nameplate, e.g. '/vinod-nirmal.jpg' placed in /public (square, at least 400x400).
   photo: '',
 
@@ -41,8 +45,8 @@ export const site = {
   },
 
   areas: {
-    en: ['Durg', 'Bhilai', 'Bhilai-3 / Charoda', 'Risali', 'Kumhari', 'Patan', 'Dhamdha', 'Jamul', 'Ahiwara', 'Utai'],
-    hi: ['दुर्ग', 'भिलाई', 'भिलाई-3 / चरोदा', 'रिसाली', 'कुम्हारी', 'पाटन', 'धमधा', 'जामुल', 'अहिवारा', 'उतई'],
+    en: ['Durg', 'Bhilai', 'Supela', 'Sector-6 / Civic Centre', 'Chhawni', 'Bhilai-3 / Charoda', 'Risali', 'Kumhari', 'Jamul', 'Patan', 'Dhamdha', 'Ahiwara', 'Utai'],
+    hi: ['दुर्ग', 'भिलाई', 'सुपेला', 'सेक्टर-6 / सिविक सेंटर', 'छावनी', 'भिलाई-3 / चरोदा', 'रिसाली', 'कुम्हारी', 'जामुल', 'पाटन', 'धमधा', 'अहिवारा', 'उतई'],
   },
 
   courts: {

@@ -64,3 +64,15 @@ Each situation page renders, in this order: the direct 2-line answer (`#short-an
 ## Analytics
 
 Every Call and WhatsApp button has a `data-cta` attribute (`call-bar`, `wa-answer`, `wa-rail`, and so on). Use these to track clicks in Vercel Analytics or GA4 without changing any markup.
+
+
+## IndexNow (Bing, Yandex and other engines)
+
+Key file: `public/20fe9801e25ad0582bace915f3a8710e.txt`. After publishing or changing pages, open
+`https://durglawyer.in/api/indexnow?token=<INDEXNOW_PING_TOKEN>` once to send every sitemap URL to IndexNow.
+`INDEXNOW_PING_TOKEN` is a Vercel production environment variable.
+
+## Credentials and profiles
+
+Fill `enrolment`, `qualifications`, `photo` (file in `public/`) and `profiles` (verified profile URLs) in
+`lib/site.ts`. They appear on the About page and in the Attorney/Person structured data only once filled.

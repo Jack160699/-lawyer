@@ -40,7 +40,6 @@ export const situationsMeta: SituationMeta[] = [
     waTopic: 'cheque bounce notice',
     label: { en: 'Cheque bounce notice or case', hi: 'चेक बाउंस नोटिस या केस' },
     query: { en: 'Received a cheque bounce notice', hi: 'चेक बाउंस नोटिस मिलने पर क्या करें?' },
-    draft: true,
     related: ['court-notice-summon-durg', 'bank-account-freeze-cyber-crime-durg'],
   },
   {
@@ -50,7 +49,6 @@ export const situationsMeta: SituationMeta[] = [
     waTopic: 'zameen / namantaran vivad',
     label: { en: 'Land, mutation and partition dispute', hi: 'जमीन, नामांतरण और बंटवारा विवाद' },
     query: { en: 'Land and namantaran disputes in Durg-Bhilai', hi: 'जमीन विवाद, नामांतरण और बंटवारा मामले' },
-    draft: true,
     related: ['court-notice-summon-durg'],
   },
   {
@@ -60,7 +58,6 @@ export const situationsMeta: SituationMeta[] = [
     waTopic: '498A / dahej pratadna case',
     label: { en: '498A, dowry or family dispute case', hi: '498A, दहेज प्रताड़ना या पारिवारिक केस' },
     query: { en: '498A case filed against family', hi: 'दहेज प्रताड़ना या पारिवारिक विवाद केस' },
-    draft: true,
     related: ['anticipatory-bail-durg', 'court-notice-summon-durg', 'bail-after-fir-durg'],
   },
   {
@@ -70,7 +67,6 @@ export const situationsMeta: SituationMeta[] = [
     waTopic: 'police notice / court summon',
     label: { en: 'Police notice or court summons received', hi: 'पुलिस नोटिस या कोर्ट समन आया' },
     query: { en: 'Police notice under BNSS 35 or court summons', hi: 'पुलिस या कोर्ट से नोटिस आए तो क्या करें?' },
-    draft: true,
     related: ['anticipatory-bail-durg', 'bail-after-fir-durg', 'cheque-bounce-notice-durg'],
   },
 ]

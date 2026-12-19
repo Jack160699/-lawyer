@@ -1,6 +1,6 @@
 import { localePath, ui } from '@/lib/i18n'
 import { mapLink, site, telHref, waHref, type Lang } from '@/lib/site'
-import { abs, breadcrumbSchema, graph } from '@/lib/seo'
+import { abs, breadcrumbSchema, credentials, graph } from '@/lib/seo'
 import { Breadcrumbs } from '../Breadcrumbs'
 import { JsonLd } from '../JsonLd'
 import { PhoneIcon, PinIcon, WhatsAppIcon } from '../Icons'
@@ -52,6 +52,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
     { name: t.nav.about, href: localePath(lang, '/about') },
   ]
   const qual = site.qualifications[lang]
+  const photo = site.photo as string
 
   return (
     <div className="wrap py-6 sm:py-10">
@@ -70,6 +71,9 @@ export function AboutPage({ lang }: { lang: Lang }) {
               worksFor: { '@id': `${site.url}/#attorney` },
               workLocation: { '@type': 'Place', name: 'District & Sessions Court, Durg, Chhattisgarh' },
               knowsLanguage: ['hi', 'en'],
+              ...(photo ? { image: `${site.url}${photo}` } : {}),
+              ...(site.profiles.length ? { sameAs: [...site.profiles] } : {}),
+              ...credentials(),
             },
           },
         )}
@@ -102,11 +106,15 @@ export function AboutPage({ lang }: { lang: Lang }) {
             <dt className="font-semibold text-navy">{c.languagesH}</dt>
             <dd>{c.languages}</dd>
             {qual && (<><dt className="font-semibold text-navy">{c.qualH}</dt><dd>{qual}</dd></>)}
-            {site.enrolment && (<><dt className="font-semibold text-navy">{c.enrolH}</dt><dd>{site.enrolment}</dd></>)}
+            {site.enrolment && (<><dt className="font-semibold text-navy">{c.enrolH}</dt><dd>{site.enrolment} ({site.barCouncil[lang]})</dd></>)}
           </dl>
         </div>
 
         <aside aria-labelledby="chamber-h" className="h-fit rounded-lg border border-line bg-white p-6">
+          {photo && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={photo} alt={site.name[lang]} width={112} height={112} className="mb-4 h-28 w-28 rounded-full border border-line object-cover" />
+          )}
           <h2 id="chamber-h" className="text-lg font-semibold">{c.chamberH}</h2>
           <address className="mt-3 not-italic">
             {site.chamber.line1[lang]}

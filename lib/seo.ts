@@ -53,6 +53,21 @@ export function buildMetadata({ lang, path, title, description, noindex, keyword
 const ATTORNEY_ID = `${site.url}/#attorney`
 const WEBSITE_ID = `${site.url}/#website`
 
+/** Enrolment and qualifications as schema.org credentials, only when filled in lib/site.ts. */
+export function credentials() {
+  const creds: Record<string, unknown>[] = []
+  if (site.enrolment)
+    creds.push({
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'Advocate enrolment',
+      identifier: site.enrolment,
+      recognizedBy: { '@type': 'Organization', name: site.barCouncil.en },
+    })
+  if (site.qualifications.en)
+    creds.push({ '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: site.qualifications.en })
+  return creds.length ? { hasCredential: creds } : {}
+}
+
 export function attorneySchema(lang: Lang) {
   const c = site.chamber
   return {
@@ -63,7 +78,9 @@ export function attorneySchema(lang: Lang) {
     url: site.url,
     telephone: `+${site.phone}`,
     ...(site.email ? { email: site.email } : {}),
-    image: `${site.url}/og.png`,
+    image: site.photo ? `${site.url}${site.photo}` : `${site.url}/og.png`,
+    ...(site.profiles.length ? { sameAs: [...site.profiles] } : {}),
+    ...credentials(),
     description:
       lang === 'en'
         ? 'Advocate practising at District & Sessions Court, Durg, Chhattisgarh — bail, criminal defence, cyber/bank freeze, cheque bounce, land and family matters for Durg, Bhilai and nearby areas.'
@@ -79,6 +96,9 @@ export function attorneySchema(lang: Lang) {
     areaServed: [
       { '@type': 'City', name: 'Durg' },
       { '@type': 'City', name: 'Bhilai' },
+      { '@type': 'City', name: 'Risali' },
+      { '@type': 'City', name: 'Kumhari' },
+      { '@type': 'City', name: 'Bhilai-Charoda' },
       { '@type': 'AdministrativeArea', name: 'Durg district' },
       { '@type': 'State', name: 'Chhattisgarh' },
     ],
