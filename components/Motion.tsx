@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import Lenis from 'lenis'
 import { track } from '@vercel/analytics'
+import { gaEvent } from '@/lib/ga'
 
 declare global {
   interface Window {
@@ -53,7 +54,14 @@ export function Motion() {
     // wa-bar) and the page it was on. Shows under Events in Vercel Analytics (needs a Pro plan).
     const onCta = (e: Event) => {
       const el = (e.target as HTMLElement | null)?.closest?.<HTMLElement>('[data-cta]')
-      if (el?.dataset.cta) track('cta', { name: el.dataset.cta, page: window.location.pathname })
+      const name = el?.dataset.cta
+      if (!name) return
+      track('cta', { name, page: window.location.pathname })
+      // GA4: phone and WhatsApp taps as their own events (mark them as key events in GA4)
+      gaEvent(name.startsWith('call') ? 'click_to_call' : name.startsWith('wa') ? 'whatsapp_click' : 'cta_click', {
+        cta: name,
+        page_path: window.location.pathname,
+      })
     }
     document.addEventListener('click', onCta)
 

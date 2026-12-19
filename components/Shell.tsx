@@ -1,5 +1,6 @@
 import type { Lang } from '@/lib/site'
 import { Analytics } from '@vercel/analytics/next'
+import { GoogleAnalytics } from '@next/third-parties/google'
 import { Header } from './Header'
 import { Footer } from './Footer'
 import { MobileActionBar } from './MobileActionBar'
@@ -20,6 +21,8 @@ export function Shell({ lang, children }: { lang: Lang; children: React.ReactNod
       <DisclaimerModal lang={lang} />
       <Motion />
       <Analytics />
+      {/* Google Analytics 4: switched on by the NEXT_PUBLIC_GA_ID environment variable (G-XXXXXXX) */}
+      {process.env.NEXT_PUBLIC_GA_ID ? <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} /> : null}
     </body>
   )
 }

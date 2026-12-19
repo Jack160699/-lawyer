@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { track } from '@vercel/analytics'
+import { gaEvent } from '@/lib/ga'
 import { usePathname } from 'next/navigation'
 import { ui } from '@/lib/i18n'
 import { waHref, type Lang } from '@/lib/site'
@@ -46,6 +47,7 @@ export function CallbackForm({ lang, topic, id = 'callback', tone = 'panel' }: P
       setSentTo(`+91 ${phone!.slice(0, 5)} ${phone!.slice(5)}`)
       setState('ok')
       track('callback_request', { page: window.location.pathname })
+      gaEvent('generate_lead', { method: 'callback_form', page_path: window.location.pathname })
     } catch {
       // Popup blockers stop window.open after an await, so offer a one-tap WhatsApp link instead
       setFallbackHref(waHref(topic, `Naam: ${name}\nPhone: ${phone}`))

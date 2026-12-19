@@ -42,6 +42,11 @@ export function buildMetadata({ lang, path, title, description, noindex, keyword
     twitter: { card: 'summary_large_image', title, description, images: ['/og.png'] },
     robots: noindex ? { index: false, follow: true } : { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' },
     formatDetection: { telephone: true },
+    // Search Console / Bing ownership tags, set as Vercel environment variables (nothing printed when empty)
+    verification: {
+      google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+      other: process.env.BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } : undefined,
+    },
   }
 }
 
