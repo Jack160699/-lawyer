@@ -22,7 +22,7 @@ export function langFromPath(pathname: string): Lang {
 export const ui = {
   en: {
     skip: 'Skip to content',
-    nav: { home: 'Home', situations: 'Situations', about: 'About', contact: 'Contact' },
+    nav: { home: 'Home', situations: 'Situations', articles: 'Articles', about: 'About', contact: 'Contact' },
     langSwitch: 'हिंदी',
     langSwitchLabel: 'हिंदी में पढ़ें',
     call: 'Call',
@@ -44,16 +44,16 @@ export const ui = {
     infoOnly: 'General information only, not legal advice. Every case depends on its own facts.',
     form: {
       title: 'Ask for a callback',
-      sub: 'Leave your name and number. You will get a call back, usually the same working day.',
+      sub: 'Enter your name and number. WhatsApp opens with your callback request ready to send.',
       name: 'Your name',
       phone: 'Mobile number',
       phonePh: '10-digit mobile number',
       submit: 'Request callback',
       sending: 'Sending…',
-      ok: 'Request received. You will get a call on',
+      ok: 'WhatsApp is open with your request. Tap send there. Callback number:',
       errName: 'Enter your name.',
       errPhone: 'Enter a valid 10-digit Indian mobile number.',
-      fallback: 'The form could not be sent right now. Send the same request on WhatsApp instead — your name and number are already filled in.',
+      fallback: 'WhatsApp did not open. Tap below to send the same request — your name and number are already filled in.',
       consent: 'Your number is used only to call you back about this request.',
     },
     disclaimer: {
@@ -74,7 +74,7 @@ export const ui = {
   },
   hi: {
     skip: 'मुख्य सामग्री पर जाएं',
-    nav: { home: 'होम', situations: 'स्थितियां', about: 'परिचय', contact: 'संपर्क' },
+    nav: { home: 'होम', situations: 'स्थितियां', articles: 'लेख', about: 'परिचय', contact: 'संपर्क' },
     langSwitch: 'English',
     langSwitchLabel: 'Read in English',
     call: 'कॉल',
@@ -96,16 +96,16 @@ export const ui = {
     infoOnly: 'यह केवल सामान्य जानकारी है, कानूनी सलाह नहीं। हर मामला अपने तथ्यों पर निर्भर करता है।',
     form: {
       title: 'कॉल बैक के लिए अनुरोध',
-      sub: 'अपना नाम और नंबर छोड़ें। आमतौर पर उसी कार्य-दिवस में कॉल बैक किया जाता है।',
+      sub: 'अपना नाम और नंबर लिखें। WhatsApp पर आपका कॉल बैक अनुरोध तैयार होकर खुलेगा।',
       name: 'आपका नाम',
       phone: 'मोबाइल नंबर',
       phonePh: '10 अंकों का मोबाइल नंबर',
       submit: 'कॉल बैक मंगाएं',
       sending: 'भेजा जा रहा है…',
-      ok: 'अनुरोध मिल गया। इस नंबर पर कॉल आएगा:',
+      ok: 'WhatsApp पर आपका अनुरोध खुल गया है, वहां भेजें दबाएं। कॉल बैक नंबर:',
       errName: 'अपना नाम लिखें।',
       errPhone: 'सही 10 अंकों का भारतीय मोबाइल नंबर लिखें।',
-      fallback: 'फ़ॉर्म अभी नहीं भेजा जा सका। यही अनुरोध WhatsApp पर भेजें — आपका नाम और नंबर पहले से भरा है।',
+      fallback: 'WhatsApp नहीं खुला। नीचे दबाकर यही अनुरोध भेजें — आपका नाम और नंबर पहले से भरा है।',
       consent: 'आपका नंबर केवल इसी अनुरोध पर कॉल बैक के लिए उपयोग होगा।',
     },
     disclaimer: {

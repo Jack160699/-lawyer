@@ -16,16 +16,16 @@ export function normalisePhone(raw: string) {
 
 type Props = { lang: Lang; topic?: string; id?: string; tone?: 'panel' | 'plain' }
 
-/** Two fields, one button. Falls back to WhatsApp if the server cannot deliver the request. */
+/** Two fields, one button. Sends the callback request to the advocate on WhatsApp. */
 export function CallbackForm({ lang, topic, id = 'callback', tone = 'panel' }: Props) {
   const t = ui[lang].form
   const page = usePathname() || '/'
-  const [state, setState] = useState<'idle' | 'sending' | 'ok'>('idle')
+  const [state, setState] = useState<'idle' | 'ok'>('idle')
   const [err, setErr] = useState<{ name?: string; phone?: string; general?: string }>({})
   const [sentTo, setSentTo] = useState('')
   const [fallbackHref, setFallbackHref] = useState('')
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const fd = new FormData(e.currentTarget)
     const name = String(fd.get('name') || '').trim()
@@ -36,24 +36,20 @@ export function CallbackForm({ lang, topic, id = 'callback', tone = 'panel' }: P
     setErr(next)
     if (next.name || next.phone) return
 
-    setState('sending')
-    try {
-      const res = await fetch('/api/callback', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, phone, topic, page, lang, website: fd.get('website') || '' }),
-      })
-      if (!res.ok) throw new Error(String(res.status))
-      setSentTo(`+91 ${phone!.slice(0, 5)} ${phone!.slice(5)}`)
-      setState('ok')
-      track('callback_request', { page: window.location.pathname })
-      gaEvent('generate_lead', { method: 'callback_form', page_path: window.location.pathname })
-    } catch {
-      // Popup blockers stop window.open after an await, so offer a one-tap WhatsApp link instead
-      setFallbackHref(waHref(topic, `Naam: ${name}\nPhone: ${phone}`))
+    // No server inbox: the request goes to the advocate's WhatsApp with name and number filled in.
+    // window.open runs inside the submit gesture, so popup blockers allow it.
+    const href = waHref(topic, `Kripya mujhe call back karein.\nNaam: ${name}\nPhone: ${phone}`)
+    const win = window.open(href, '_blank', 'noopener')
+    track('callback_request', { page: window.location.pathname })
+    gaEvent('generate_lead', { method: 'callback_form', page_path: page })
+    if (win === null && !/Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      setFallbackHref(href)
       setErr({ general: t.fallback })
-      setState('idle')
+      return
     }
+    setSentTo(`+91 ${phone!.slice(0, 5)} ${phone!.slice(5)}`)
+    setFallbackHref(href)
+    setState('ok')
   }
 
   const shell = tone === 'panel' ? 'rounded-lg border border-line bg-white p-5 sm:p-6' : ''
@@ -64,6 +60,10 @@ export function CallbackForm({ lang, topic, id = 'callback', tone = 'panel' }: P
         <p className="font-semibold text-navy">
           {t.ok} {sentTo}
         </p>
+        <a href={fallbackHref} target="_blank" rel="noopener" className="btn-wa mt-3 w-full sm:w-auto">
+          <WhatsAppIcon />
+          {ui[lang].whatsappConsult}
+        </a>
       </div>
     )
   }
@@ -90,8 +90,8 @@ export function CallbackForm({ lang, topic, id = 'callback', tone = 'panel' }: P
             Website <input name="website" tabIndex={-1} autoComplete="off" />
           </label>
         </div>
-        <button type="submit" disabled={state === 'sending'} className="btn-navy w-full sm:w-auto">
-          {state === 'sending' ? t.sending : t.submit}
+        <button type="submit" className="btn-navy w-full sm:w-auto">
+          {t.submit}
         </button>
       </div>
 

@@ -76,3 +76,10 @@ Key file: `public/20fe9801e25ad0582bace915f3a8710e.txt`. After publishing or cha
 
 Fill `enrolment`, `qualifications`, `photo` (file in `public/`) and `profiles` (verified profile URLs) in
 `lib/site.ts`. They appear on the About page and in the Attorney/Person structured data only once filled.
+
+## Articles
+
+Keyword-targeted bilingual articles live in `data/articles/content/` (one file per article, registered in
+`data/articles/index.ts`). They render at `/articles/<slug>` and `/en/articles/<slug>`, with Article, FAQ and
+Breadcrumb structured data, and are added to the sitemap and llms.txt automatically. After adding articles,
+deploy and open the IndexNow URL once.

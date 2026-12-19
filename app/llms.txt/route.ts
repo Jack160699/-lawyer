@@ -1,4 +1,5 @@
 import { situationsData } from '@/data/situations'
+import { articles } from '@/data/articles'
 import { localePath } from '@/lib/i18n'
 import { abs } from '@/lib/seo'
 import { site } from '@/lib/site'
@@ -23,6 +24,12 @@ export function GET() {
         `- [${s.content.en.title}](${abs(localePath('en', `/situations/${s.slug}`))}): ${s.content.en.answer}`,
         `- [${s.content.hi.title}](${abs(localePath('hi', `/situations/${s.slug}`))}) (Hindi)`,
       ]),
+    '',
+    '## Articles',
+    ...articles.flatMap((a) => [
+      `- [${a.content.en.title}](${abs(localePath('en', `/articles/${a.slug}`))}): ${a.content.en.answer}`,
+      `- [${a.content.hi.title}](${abs(localePath('hi', `/articles/${a.slug}`))}) (Hindi)`,
+    ]),
     '',
     '## Pages',
     `- [About](${abs('/about')})`,

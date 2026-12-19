@@ -3,6 +3,7 @@ import { localePath, ui } from '@/lib/i18n'
 import { site, telHref, waHref, type Lang } from '@/lib/site'
 import type { Situation } from '@/data/situations/types'
 import { metaBySlug } from '@/data/situations/meta'
+import { articles } from '@/data/articles'
 import { breadcrumbSchema, faqSchema, graph, situationPageSchema } from '@/lib/seo'
 import { Breadcrumbs } from '../Breadcrumbs'
 import { CallbackForm } from '../CallbackForm'
@@ -184,6 +185,20 @@ export function SituationPage({ s, lang }: { s: Situation; lang: Lang }) {
               </ul>
             </nav>
           )}
+
+          {(() => {
+            const rel = articles.filter((a) => a.related?.includes(s.slug))
+            return rel.length ? (
+              <nav aria-labelledby="rel-articles-h" className="prose-col mt-8">
+                <h2 id="rel-articles-h" className="text-lg font-semibold">{lang === 'en' ? 'Related articles' : 'संबंधित लेख'}</h2>
+                <ul className="mt-3 space-y-2">
+                  {rel.map((a) => (
+                    <li key={a.slug}><Link href={localePath(lang, `/articles/${a.slug}`)} className="font-medium text-navy">{a.content[lang].title}</Link></li>
+                  ))}
+                </ul>
+              </nav>
+            ) : null
+          })()}
 
           <p className="prose-col mt-8 text-sm text-slate">{t.infoOnly}</p>
         </div>

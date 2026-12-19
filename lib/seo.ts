@@ -56,13 +56,8 @@ const WEBSITE_ID = `${site.url}/#website`
 /** Enrolment and qualifications as schema.org credentials, only when filled in lib/site.ts. */
 export function credentials() {
   const creds: Record<string, unknown>[] = []
-  if (site.enrolment)
-    creds.push({
-      '@type': 'EducationalOccupationalCredential',
-      credentialCategory: 'Advocate enrolment',
-      identifier: site.enrolment,
-      recognizedBy: { '@type': 'Organization', name: site.barCouncil.en },
-    })
+  for (const r of site.registrations)
+    creds.push({ '@type': 'EducationalOccupationalCredential', credentialCategory: 'license', name: `${r.en} ${r.number}`, identifier: r.number })
   if (site.qualifications.en)
     creds.push({ '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: site.qualifications.en })
   return creds.length ? { hasCredential: creds } : {}

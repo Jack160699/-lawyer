@@ -15,15 +15,18 @@ export const site = {
 
   // Optional — rendered only when filled. BCI Rule 36 permits name, address, contact,
   // enrolment number, qualifications and areas of practice on an advocate's website.
-  enrolment: '', // e.g. 'CG/1234/2015' (State Bar Council of Chhattisgarh)
-  qualifications: { en: '', hi: '' }, // e.g. { en: 'B.A., LL.B.', hi: 'बी.ए., एलएल.बी.' }
+  registrations: [
+    { en: 'High Court registration no.', hi: 'उच्च न्यायालय पंजीयन क्र.', number: '1175/2004' },
+    { en: 'District Court registration no.', hi: 'जिला न्यायालय पंजीयन क्र.', number: '1609/2005' },
+  ],
+  qualifications: { en: 'B.A., LL.B.', hi: 'बी.ए., एलएल.बी.' },
   email: '',
   barCouncil: { en: 'State Bar Council of Chhattisgarh', hi: 'छत्तीसगढ़ राज्य अधिवक्ता परिषद' },
   // Public profile URLs (Google Business Profile, legal directories, bar listing). Added to structured
   // data as sameAs so Google connects them to this website. Only add verified, live profiles.
   profiles: [] as string[],
-  // Optional portrait shown on the homepage nameplate, e.g. '/vinod-nirmal.jpg' placed in /public (square, at least 400x400).
-  photo: '',
+  // Portrait (square, 560x560) used on the About page and in structured data.
+  photo: '/advocate-vinod-nirmal.jpg',
 
   chamber: {
     // TODO: exact chamber / seat number inside the court complex

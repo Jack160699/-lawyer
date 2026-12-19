@@ -22,11 +22,12 @@ export function Footer({ lang }: { lang: Lang }) {
             <a href={waHref()} target="_blank" rel="noopener" className="text-white">WhatsApp</a>
           </p>
           <p className="mt-3 text-sm text-white/70">{site.hours.court[lang]}</p>
-          {site.enrolment && (
-            <p className="mt-2 text-sm text-white/70">
-              {lang === 'en' ? 'Enrolment No.' : 'नामांकन क्रमांक'} {site.enrolment}
-            </p>
-          )}
+          <p className="mt-2 text-sm text-white/70">
+            {site.qualifications[lang]}
+            {site.registrations.map((r) => (
+              <span key={r.number} className="block">{r[lang]} {r.number}</span>
+            ))}
+          </p>
         </div>
 
         <nav aria-label={t.nav.situations}>
@@ -50,6 +51,7 @@ export function Footer({ lang }: { lang: Lang }) {
             ))}
           </ul>
           <ul className="mt-6 flex gap-5 text-[0.95rem]">
+            <li><Link href={localePath(lang, '/articles')} className="text-white">{t.nav.articles}</Link></li>
             <li><Link href={localePath(lang, '/about')} className="text-white">{t.nav.about}</Link></li>
             <li><Link href={localePath(lang, '/contact')} className="text-white">{t.nav.contact}</Link></li>
           </ul>

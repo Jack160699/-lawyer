@@ -133,6 +133,7 @@ export function Header({ lang }: { lang: Lang }) {
   const nav = [
     { href: '/', label: t.nav.home },
     { href: '/situations', label: t.nav.situations },
+    { href: '/articles', label: t.nav.articles },
     { href: '/about', label: t.nav.about },
     { href: '/contact', label: t.nav.contact },
   ]

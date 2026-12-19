@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { localePath, ui } from '@/lib/i18n'
 import { mapLink, site, telHref, waHref, type Lang } from '@/lib/site'
 import { abs, breadcrumbSchema, credentials, graph } from '@/lib/seo'
@@ -80,9 +81,19 @@ export function AboutPage({ lang }: { lang: Lang }) {
       />
       <Breadcrumbs items={crumbs} />
 
-      <header className="prose-col mt-5">
-        <h1 className="text-[1.9rem] font-semibold tracking-tight sm:text-5xl">{c.h1}</h1>
-        <p className="mt-2 text-lg text-slate">{c.role}</p>
+      <header className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={photo} alt={c.h1} width={560} height={560} fetchPriority="high" className="h-36 w-36 shrink-0 rounded-full border-4 border-white object-cover shadow-[0_0_0_1px_var(--color-line),0_12px_30px_-12px_rgba(16,27,51,.35)] sm:h-44 sm:w-44" />
+        <div className="prose-col">
+          <h1 className="text-[1.9rem] font-semibold tracking-tight sm:text-5xl">{c.h1}</h1>
+          <p className="mt-2 text-lg text-slate">{c.role}</p>
+          <p className="mt-3 text-[0.97rem] font-medium text-navy">
+            {qual}
+            {site.registrations.map((r) => (
+              <span key={r.number} className="block sm:inline sm:before:mx-2 sm:before:text-line sm:before:content-['|']">{r[lang]} {r.number}</span>
+            ))}
+          </p>
+        </div>
       </header>
 
       <div className="mt-8 grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem]">
@@ -106,15 +117,11 @@ export function AboutPage({ lang }: { lang: Lang }) {
             <dt className="font-semibold text-navy">{c.languagesH}</dt>
             <dd>{c.languages}</dd>
             {qual && (<><dt className="font-semibold text-navy">{c.qualH}</dt><dd>{qual}</dd></>)}
-            {site.enrolment && (<><dt className="font-semibold text-navy">{c.enrolH}</dt><dd>{site.enrolment} ({site.barCouncil[lang]})</dd></>)}
+            {site.registrations.map((r) => (<Fragment key={r.number}><dt className="font-semibold text-navy">{r[lang]}</dt><dd>{r.number}</dd></Fragment>))}
           </dl>
         </div>
 
         <aside aria-labelledby="chamber-h" className="h-fit rounded-lg border border-line bg-white p-6">
-          {photo && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={photo} alt={site.name[lang]} width={112} height={112} className="mb-4 h-28 w-28 rounded-full border border-line object-cover" />
-          )}
           <h2 id="chamber-h" className="text-lg font-semibold">{c.chamberH}</h2>
           <address className="mt-3 not-italic">
             {site.chamber.line1[lang]}
