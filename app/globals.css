@@ -479,3 +479,12 @@ html.is-leaving body {
     color: var(--color-slate);
   }
 }
+
+/* First screen: header (64px + 1px line) and banner together fill exactly the visible screen on every
+   device. svh = the height with the browser's address bar showing, which is what people see on arrival,
+   and it does not jump while scrolling. The banner may grow taller when its content needs it
+   (small phones held sideways). */
+.hero-fill {
+  min-height: calc(100vh - 65px);
+  min-height: calc(100svh - 65px);
+}

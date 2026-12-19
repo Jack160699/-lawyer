@@ -16,7 +16,7 @@ const copy = {
     h1Lead: 'Durg-Bhilai, urgent',
     h1Words: ['bail', 'anticipatory bail', 'bank unfreeze', 'notice replies', 'legal help'],
     h1Full: 'Urgent help in Durg & Bhilai for bail, anticipatory bail, frozen bank accounts, police notices and legal help',
-    sub: 'Bail, police notice, frozen bank account. Talk to an advocate today.',
+    sub: 'Bail, police notice, frozen account. Talk to an advocate today.',
     callCta: 'Call',
     waCta: 'WhatsApp',
     facts: ['Chamber at Durg Court', 'High Court Bilaspur', 'Hindi and English'],
@@ -112,7 +112,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       <section className="banner-bg grain relative isolate overflow-hidden text-white">
         <div aria-hidden="true" className="banner-glow -z-10" />
         <Emblem variant="line" className="watermark pointer-events-none absolute -right-[48%] top-[2%] -z-10 h-[34rem] w-[34rem] text-white/[0.065] sm:-right-24 sm:top-[-10%] sm:h-[44rem] sm:w-[44rem]" />
-        <div className="wrap flex min-h-[calc(92svh-4rem)] flex-col justify-between pb-6 pt-8 md:min-h-[calc(100svh-4rem)] md:pb-10 md:pt-16">
+        <div className="hero-fill wrap flex flex-col justify-between pb-[clamp(1.25rem,3svh,2.5rem)] pt-[clamp(1.5rem,5svh,4rem)]">
           <div className="my-auto grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_23rem]">
             <div className="max-w-2xl">
               <p style={{ ['--d' as string]: 0 }} className="rise inline-flex h-9 items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] pl-3 pr-3.5 text-[0.85rem] leading-none text-white/85">
@@ -137,7 +137,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                   </span>
                 </span>
               </h1>
-              <p style={{ ['--d' as string]: 4 }} className="rise mt-5 max-w-xl text-[1.08rem] leading-[1.7] text-white/75 sm:text-xl">{c.sub}</p>
+              <p style={{ ['--d' as string]: 4 }} className="rise mt-5 max-w-[41rem] text-[1.08rem] leading-[1.7] text-white/75 sm:text-xl lg:text-lg xl:text-xl">{c.sub}</p>
 
               <div style={{ ['--d' as string]: 5 }} data-hero-cta className="rise mt-8 grid gap-3 sm:flex sm:flex-wrap">
                 <a
