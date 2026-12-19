@@ -1,4 +1,5 @@
 import type { Lang } from '@/lib/site'
+import { Analytics } from '@vercel/analytics/next'
 import { Header } from './Header'
 import { Footer } from './Footer'
 import { MobileActionBar } from './MobileActionBar'
@@ -18,6 +19,7 @@ export function Shell({ lang, children }: { lang: Lang; children: React.ReactNod
       <MobileActionBar lang={lang} />
       <DisclaimerModal lang={lang} />
       <Motion />
+      <Analytics />
     </body>
   )
 }

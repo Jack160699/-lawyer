@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import Lenis from 'lenis'
+import { track } from '@vercel/analytics'
 
 declare global {
   interface Window {
@@ -48,6 +49,14 @@ export function Motion() {
     }
     document.addEventListener('pointerdown', onTap, { passive: true })
 
+    // Count taps on every Call / WhatsApp / callback button by its data-cta name (e.g. call-hero,
+    // wa-bar) and the page it was on. Shows under Events in Vercel Analytics (needs a Pro plan).
+    const onCta = (e: Event) => {
+      const el = (e.target as HTMLElement | null)?.closest?.<HTMLElement>('[data-cta]')
+      if (el?.dataset.cta) track('cta', { name: el.dataset.cta, page: window.location.pathname })
+    }
+    document.addEventListener('click', onCta)
+
     // Back/forward cache: undo the language-switch fade if the page is restored
     const onShow = () => document.documentElement.classList.remove('is-leaving')
     window.addEventListener('pageshow', onShow)
@@ -56,6 +65,7 @@ export function Motion() {
       lenis?.destroy()
       window.__lenis = undefined
       document.removeEventListener('pointerdown', onTap)
+      document.removeEventListener('click', onCta)
       window.removeEventListener('pageshow', onShow)
     }
   }, [])
