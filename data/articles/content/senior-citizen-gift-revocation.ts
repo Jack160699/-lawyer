@@ -47,7 +47,7 @@ const article: Article = {
         { q: 'Does the condition of care need to be written in the gift deed?', a: 'It is strongest when written, but courts have also considered the circumstances. Get advice on your facts.' },
         { q: 'Can the son be evicted?', a: 'In suitable cases Tribunals have ordered eviction to protect senior citizens, and higher courts have upheld such orders.' },
         { q: 'Is there an appeal?', a: 'Yes, to the Appellate Tribunal headed by the District Collector, within the time allowed.' },
-        { q: 'Do I need a lawyer?', a: 'The Act allows simple procedure and parties often appear themselves; a lawyer helps in drafting and in contested cases.' },
+        { q: 'Do I need a lawyer?', a: 'Section 17 of the Act says parties are not to be represented by a lawyer before the Tribunal. A lawyer can still help you prepare the application and documents, and act in appeals, civil suits or High Court proceedings.' },
       ],
     },
     hi: {
@@ -88,7 +88,7 @@ const article: Article = {
         { q: 'क्या देखभाल की शर्त दान पत्र में लिखी होनी चाहिए?', a: 'लिखी हो तो सबसे मज़बूत है, लेकिन अदालतों ने परिस्थितियों पर भी विचार किया है। अपने तथ्यों पर सलाह लें।' },
         { q: 'क्या बेटे को बेदखल किया जा सकता है?', a: 'उचित मामलों में अधिकरणों ने वरिष्ठ नागरिकों की सुरक्षा के लिए बेदखली का आदेश दिया है, और उच्च अदालतों ने ऐसे आदेश सही ठहराए हैं।' },
         { q: 'क्या अपील होती है?', a: 'हां, अनुमत समय में ज़िला कलेक्टर की अध्यक्षता वाले अपीलीय अधिकरण के पास।' },
-        { q: 'क्या वकील ज़रूरी है?', a: 'अधिनियम सरल प्रक्रिया देता है और पक्षकार अक्सर खुद उपस्थित होते हैं; मसौदे और विवादित मामलों में वकील मदद करता है।' },
+        { q: 'क्या वकील ज़रूरी है?', a: 'अधिनियम की धारा 17 कहती है कि अधिकरण के सामने पक्षकारों का प्रतिनिधित्व वकील नहीं करेगा। फिर भी वकील आवेदन और दस्तावेज़ तैयार करने में, और अपील, सिविल वाद या उच्च न्यायालय की कार्यवाही में मदद कर सकता है।' },
       ],
     },
   },
