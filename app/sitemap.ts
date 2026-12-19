@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: abs(localePath(lang, e.path)),
       lastModified: e.lastModified,
       changeFrequency: 'monthly' as const,
-      priority: lang === 'hi' ? e.priority : Math.max(0.1, e.priority - 0.1),
+      priority: lang === 'hi' ? e.priority : Math.round(Math.max(0.1, e.priority - 0.1) * 10) / 10,
       alternates: { languages: { 'hi-IN': abs(localePath('hi', e.path)), 'en-IN': abs(localePath('en', e.path)) } },
     })),
   )
