@@ -14,7 +14,7 @@ This is a Next.js 16 (App Router), React 19 and Tailwind CSS 4 site. All pages a
    - `hours`: the real chamber timings.
 2. **`.env`** (copy `.env.example`):
    - `NEXT_PUBLIC_SITE_URL`: the official domain, `https://durglawyer.in` (set in Vercel). Used for canonical tags, hreflang, the sitemap and JSON-LD.
-   - `NEXT_PUBLIC_GA_ID`: Google Analytics 4 measurement ID (`G-XXXXXXXXXX`). GA4 loads only when this is set. Events sent: `click_to_call`, `whatsapp_click`, `generate_lead` (callback form).
+   - `NEXT_PUBLIC_GA_ID`: Google Analytics 4 measurement ID, currently `G-4EWWLPHSB7` (property "durglawyer.in (Advocate Vinod Nirmal)" in the "Google Ads Account" GA account). GA4 loads only when this is set. Events sent: `click_to_call`, `whatsapp_click`, `generate_lead` (callback form).
    - `GOOGLE_SITE_VERIFICATION`: the content value of Search Console's HTML-tag verification (optional if Search Console is verified through Google Analytics).
    - `BING_SITE_VERIFICATION`: Bing Webmaster Tools `msvalidate.01` value (optional; Bing can also import from Search Console).
    - Callback delivery: set `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`, or `CALLBACK_WEBHOOK_URL`, or both. If neither is set, the form sends the visitor to WhatsApp with their name and number already filled in.
