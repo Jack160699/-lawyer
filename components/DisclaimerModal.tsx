@@ -3,11 +3,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { ui } from '@/lib/i18n'
 import type { Lang } from '@/lib/site'
-
-const KEY = 'bci-disclaimer-ack-v1'
+import { disclaimerAccepted, markDisclaimerAccepted } from '@/lib/visit'
 
 /**
- * BCI Rule 36 disclaimer on first visit. Rendered only on the client after mount,
+ * BCI Rule 36 disclaimer on every page load (refresh included), see lib/visit.ts. Rendered only on the client after mount,
  * so page content stays in the server HTML for search engines and AI crawlers.
  */
 export function DisclaimerModal({ lang }: { lang: Lang }) {
@@ -17,13 +16,7 @@ export function DisclaimerModal({ lang }: { lang: Lang }) {
   const t = ui[lang].disclaimer
 
   useEffect(() => {
-    let seen = false
-    try {
-      seen = window.localStorage.getItem(KEY) === '1'
-    } catch {
-      seen = false
-    }
-    if (!seen) setOpen(true)
+    if (!disclaimerAccepted()) setOpen(true)
   }, [])
 
   useEffect(() => {
@@ -39,11 +32,7 @@ export function DisclaimerModal({ lang }: { lang: Lang }) {
   }, [open])
 
   function accept() {
-    try {
-      window.localStorage.setItem(KEY, '1')
-    } catch {
-      /* private mode: just close */
-    }
+    markDisclaimerAccepted()
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     setClosing(true)
     window.setTimeout(() => {
