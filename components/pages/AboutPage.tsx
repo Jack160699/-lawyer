@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 import { localePath, ui } from '@/lib/i18n'
-import { mapLink, site, telHref, waHref, type Lang } from '@/lib/site'
+import { mapLink, officeMapLink, site, telHref, waHref, type Lang } from '@/lib/site'
 import { abs, breadcrumbSchema, credentials, graph } from '@/lib/seo'
 import { Breadcrumbs } from '../Breadcrumbs'
 import { JsonLd } from '../JsonLd'
@@ -122,7 +122,16 @@ export function AboutPage({ lang }: { lang: Lang }) {
         </div>
 
         <aside aria-labelledby="chamber-h" className="h-fit rounded-lg border border-line bg-white p-6">
-          <h2 id="chamber-h" className="text-lg font-semibold">{c.chamberH}</h2>
+          <h2 className="text-lg font-semibold">{lang === 'en' ? 'Office' : 'कार्यालय'}</h2>
+          <address className="mt-3 not-italic">
+            {site.office.line1[lang]}
+            <br />
+            {site.office.area[lang]}, {site.office.postalCode}
+          </address>
+          <a href={officeMapLink} target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-1.5 font-semibold text-navy">
+            <PinIcon className="h-4 w-4" />{lang === 'en' ? 'Office directions' : 'कार्यालय का रास्ता'}
+          </a>
+          <h2 id="chamber-h" className="mt-6 text-lg font-semibold">{c.chamberH}</h2>
           <address className="mt-3 not-italic">
             {site.chamber.line1[lang]}
             <br />

@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { localePath, ui } from '@/lib/i18n'
-import { site, telHref, waHref, type Lang } from '@/lib/site'
+import { officeMapLink, site, telHref, waHref, type Lang } from '@/lib/site'
 import { situationsMeta } from '@/data/situations/meta'
 
 export function Footer({ lang }: { lang: Lang }) {
@@ -12,6 +12,10 @@ export function Footer({ lang }: { lang: Lang }) {
         <div>
           <p className="text-lg font-semibold text-white">{site.name[lang]}</p>
           <address className="mt-3 not-italic leading-relaxed">
+            <a href={officeMapLink} target="_blank" rel="noopener" className="text-white">
+              {site.office.line1[lang]}, {site.office.area[lang]} {site.office.postalCode}
+            </a>
+            <br />
             {c.line1[lang]}
             <br />
             {c.landmark[lang]}, {lang === 'en' ? 'Chhattisgarh' : 'छत्तीसगढ़'} {c.postalCode}

@@ -14,6 +14,7 @@ export function GET() {
     `> Advocate practising at the District & Sessions Court, Durg, Chhattisgarh, India. Plain-language legal guides for people in Durg, Bhilai and nearby areas, in English and Hindi, referencing the new criminal laws (BNS 2023, BNSS 2023, in force from 1 July 2024) alongside old IPC/CrPC sections. Informational only; not advertising or solicitation under BCI Rule 36.`,
     '',
     `Phone/WhatsApp: +${site.phone}`,
+    `Office: ${site.office.line1.en}, ${site.office.area.en}, ${site.chamber.region} ${site.office.postalCode} (Plus code ${site.office.plusCode}) — Google Maps: ${site.office.mapUrl}`,
     `Chamber: ${site.chamber.line1.en}, ${site.chamber.landmark.en}, ${site.chamber.region} ${site.chamber.postalCode}`,
     `Areas: ${site.areas.en.join(', ')}`,
     '',

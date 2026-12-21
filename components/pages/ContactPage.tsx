@@ -1,5 +1,5 @@
 import { localePath, ui } from '@/lib/i18n'
-import { mapEmbedSrc, mapLink, site, telHref, waHref, type Lang } from '@/lib/site'
+import { mapLink, officeEmbedSrc, officeMapLink, site, telHref, waHref, type Lang } from '@/lib/site'
 import { breadcrumbSchema, graph } from '@/lib/seo'
 import { Breadcrumbs } from '../Breadcrumbs'
 import { CallbackForm } from '../CallbackForm'
@@ -26,9 +26,12 @@ const copy = {
       { n: '181', p: 'Women\'s helpline' },
       { n: '15100', p: 'Free legal aid (NALSA / DLSA)' },
     ],
-    chamberH: 'Chamber',
-    map: 'Open in Google Maps',
-    mapTitle: 'Map showing District & Sessions Court, Durg',
+    officeH: 'Office',
+    officeNote: 'Evening consultation at the office by prior call.',
+    chamberH: 'Chamber at court',
+    map: 'Directions on Google Maps',
+    courtMap: 'Court location on Google Maps',
+    mapTitle: 'Map showing the office of Advocate Vinod Nirmal, Dhanora, Durg',
   },
   hi: {
     h1: 'संपर्क और आपात मार्गदर्शन',
@@ -49,9 +52,12 @@ const copy = {
       { n: '181', p: 'महिला हेल्पलाइन' },
       { n: '15100', p: 'निःशुल्क कानूनी सहायता (NALSA / DLSA)' },
     ],
-    chamberH: 'चैंबर',
-    map: 'Google Maps में खोलें',
-    mapTitle: 'जिला एवं सत्र न्यायालय, दुर्ग का नक्शा',
+    officeH: 'कार्यालय',
+    officeNote: 'कार्यालय में शाम को परामर्श, पहले फ़ोन करके।',
+    chamberH: 'कोर्ट में चैंबर',
+    map: 'Google Maps पर रास्ता देखें',
+    courtMap: 'Google Maps पर कोर्ट की लोकेशन',
+    mapTitle: 'अधिवक्ता विनोद निर्मल के कार्यालय, धनोरा, दुर्ग का नक्शा',
   },
 }
 
@@ -112,33 +118,49 @@ export function ContactPage({ lang }: { lang: Lang }) {
           </section>
         </div>
 
-        <section aria-labelledby="chamber-h">
-          <h2 id="chamber-h" className="h-section">{c.chamberH}</h2>
-          <address className="mt-3 not-italic">
-            <strong className="text-navy">{site.name[lang]}</strong>
-            <br />
-            {site.chamber.line1[lang]}
-            <br />
-            {site.chamber.landmark[lang]}, {lang === 'en' ? 'Chhattisgarh' : 'छत्तीसगढ़'} {site.chamber.postalCode}
-          </address>
-          <div className="mt-3 space-y-1 text-[0.95rem]">
-            <p>{site.hours.court[lang]}</p>
-            <p>{site.hours.evening[lang]}</p>
-            <p className="text-slate">{site.hours.note[lang]}</p>
-          </div>
-          <div className="mt-5 aspect-[4/3] overflow-hidden rounded-lg border border-line bg-mist">
-            <iframe
-              title={c.mapTitle}
-              src={mapEmbedSrc}
-              className="h-full w-full"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
-          <a href={mapLink} target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-1.5 font-semibold text-navy">
-            <PinIcon className="h-4 w-4" />{c.map}
-          </a>
-        </section>
+        <div className="space-y-10">
+          <section aria-labelledby="office-h">
+            <h2 id="office-h" className="h-section">{c.officeH}</h2>
+            <address className="mt-3 not-italic">
+              <strong className="text-navy">{site.name[lang]}</strong>
+              <br />
+              {site.office.line1[lang]}
+              <br />
+              {site.office.area[lang]}, {lang === 'en' ? 'Chhattisgarh' : 'छत्तीसगढ़'} {site.office.postalCode}
+              <br />
+              <span className="text-slate">Plus code: {site.office.plusCode}</span>
+            </address>
+            <p className="mt-3 text-[0.95rem]">{c.officeNote}</p>
+            <div className="mt-5 aspect-[4/3] overflow-hidden rounded-lg border border-line bg-mist">
+              <iframe
+                title={c.mapTitle}
+                src={officeEmbedSrc}
+                className="h-full w-full"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+            <a href={officeMapLink} target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-1.5 font-semibold text-navy">
+              <PinIcon className="h-4 w-4" />{c.map}
+            </a>
+          </section>
+
+          <section aria-labelledby="chamber-h">
+            <h2 id="chamber-h" className="h-section">{c.chamberH}</h2>
+            <address className="mt-3 not-italic">
+              {site.chamber.line1[lang]}
+              <br />
+              {site.chamber.landmark[lang]}, {lang === 'en' ? 'Chhattisgarh' : 'छत्तीसगढ़'} {site.chamber.postalCode}
+            </address>
+            <div className="mt-3 space-y-1 text-[0.95rem]">
+              <p>{site.hours.court[lang]}</p>
+              <p className="text-slate">{site.hours.note[lang]}</p>
+            </div>
+            <a href={mapLink} target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-1.5 font-semibold text-navy">
+              <PinIcon className="h-4 w-4" />{c.courtMap}
+            </a>
+          </section>
+        </div>
       </div>
     </div>
   )

@@ -28,6 +28,19 @@ export const site = {
   // Portrait (square, 560x560) used on the About page and in structured data.
   photo: '/advocate-vinod-nirmal.jpg',
 
+  // Office (Google Maps listing). Keep this name/address identical to the Google Business Profile.
+  office: {
+    line1: { en: 'Advocate Vinod Nirmal House', hi: 'एडवोकेट विनोद निर्मल हाउस' },
+    area: { en: 'Dhanora, Durg', hi: 'धनोरा, दुर्ग' },
+    locality: 'Dhanora',
+    postalCode: '491001',
+    plusCode: '48XG+FQG',
+    lat: 21.1486875,
+    lng: 81.3269531,
+    mapUrl: 'https://maps.app.goo.gl/NNDrDCavcxp89Xeg7',
+    cid: '7517410601238673624',
+  },
+
   chamber: {
     // TODO: exact chamber / seat number inside the court complex
     line1: { en: 'Advocate Chamber, District & Sessions Court Complex', hi: 'अधिवक्ता चैंबर, जिला एवं सत्र न्यायालय परिसर' },
@@ -70,6 +83,8 @@ export type L = { en: string; hi: string }
 
 export const telHref = `tel:+${site.phone}`
 export const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.chamber.mapQuery)}&output=embed`
+export const officeMapLink = `https://www.google.com/maps?cid=${site.office.cid}`
+export const officeEmbedSrc = `https://www.google.com/maps?q=${site.office.lat},${site.office.lng}&z=17&output=embed`
 export const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.chamber.mapQuery)}`
 
 export function waHref(topic?: string, extra?: string) {

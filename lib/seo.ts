@@ -82,10 +82,10 @@ export function attorneySchema(lang: Lang) {
         : 'जिला एवं सत्र न्यायालय, दुर्ग, छत्तीसगढ़ में प्रैक्टिस करने वाले अधिवक्ता — दुर्ग, भिलाई और आसपास के लिए जमानत, आपराधिक बचाव, साइबर/बैंक फ्रीज, चेक बाउंस, जमीन और पारिवारिक मामले।',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: `${c.line1.en}, ${c.landmark.en}`,
+      streetAddress: `${site.office.line1.en}, ${site.office.locality}`,
       addressLocality: c.city,
       addressRegion: c.region,
-      postalCode: c.postalCode,
+      postalCode: site.office.postalCode,
       addressCountry: c.country,
     },
     areaServed: [
@@ -105,7 +105,8 @@ export function attorneySchema(lang: Lang) {
       opens: h.opens,
       closes: h.closes,
     })),
-    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.mapQuery)}`,
+    geo: { '@type': 'GeoCoordinates', latitude: site.office.lat, longitude: site.office.lng },
+    hasMap: `https://www.google.com/maps?cid=${site.office.cid}`,
   }
 }
 
